@@ -27,6 +27,44 @@
 :root{--red:#E5202E;--red-hi:#F23B47;--red-t:#F23B47}
 .paper,.live,.show .sh-info,.wd.today:not(.partido),.cc.today:not(.partido){--red:#E5202E;--red-hi:#C91825;--red-t:#C91825}
 .pf-card{background:linear-gradient(168deg,var(--red) 0%,color-mix(in srgb,var(--red) 55%,#3A0610) 34%,#3A0610 58%,color-mix(in srgb,#3A0610 45%,var(--navy)) 78%,var(--navy) 100%)}
+/* nota larga (pedido de Juane 20/11) */
+.ag-ns{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ag-ns li{padding:10px 12px;border-radius:10px;background:var(--card2,rgba(255,255,255,.04));border:1px solid var(--line,rgba(255,255,255,.08));font:500 13.5px/1.45 var(--body,inherit);color:var(--ink,inherit)}
+.ag-ns b{display:block;font:600 10.5px/1.2 var(--mono,ui-monospace,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--red-t,#E07A81);margin-bottom:4px}
+.ag-ns span{display:block;white-space:pre-line;overflow-wrap:anywhere}
+.ag-ni{height:auto;min-height:44px;line-height:1.4;padding:9px 12px;resize:vertical;font:inherit;white-space:pre-wrap}
+textarea.ch-in.pp-grow{height:auto;min-height:44px;line-height:1.4;resize:vertical;white-space:pre-wrap}
+.tv-n{display:block;margin-top:6px;font-style:normal;font-size:.72em;line-height:1.3;opacity:.86;white-space:pre-line;overflow-wrap:anywhere}
+/* pizarra táctil (pedido de Juane 20/11) */
+.bd-fl{position:fixed;z-index:10050;display:flex;gap:4px;padding:5px;border-radius:14px;background:rgba(14,19,24,.96);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.45);-webkit-user-select:none;user-select:none}
+.bd-fl[hidden]{display:none}
+.bd-fl button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#fff;font:600 14px/1 var(--body,system-ui);cursor:pointer;touch-action:manipulation}
+.bd-fl button:hover,.bd-fl button:focus-visible{background:rgba(255,255,255,.1)}
+.bd-fl .del{color:#ff8a80}.bd-fl .ok{background:var(--red,#E5202E)}
+#board .bd-cv{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (pointer:coarse){
+  #board .bd-hist .btn,#board .bd-top .btn.icon,#board .bd-top .btn.sm{min-width:44px;min-height:44px}
+  #board .pbfs-b,#board .pbfs-seg button{min-width:44px;min-height:44px}
+  #board .bd-rb,#board .bd-sb,#board .bd-tool,#board .bp-acts .btn{min-height:44px}
+  #board .bd-hint{display:none}
+}
+@media (max-width:560px){.bd-fl button span{display:none}.bd-fl button{padding:0 10px}}
+/* partido del MD y escudo (pedido de Juane 20/11) */
+.mt .f{display:grid;gap:6px;margin:0 0 14px}.mt .f>span{font:600 12px/1.2 var(--body,inherit);color:var(--soft,#99A3B2)}
+.mt-row{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:12px}
+.mt-esc{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px}
+.mt-esc>div{display:grid;gap:4px;min-width:0}.mt-esc .note{margin:0}
+.mt-ei{width:72px;height:72px;flex:none;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.06)}.mt-ei.nk{display:block}
+.mt-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mt-crop{display:grid;gap:10px;justify-items:start}.mt-crop canvas{width:240px;height:240px;max-width:100%;border-radius:12px;background:#fff;cursor:grab;box-shadow:0 0 0 2px var(--red-t,#E07A81)}
+.mt-zoom{display:flex;align-items:center;gap:10px;width:240px;max-width:100%}.mt-zoom input{flex:1}
+.mt-hbi{width:20px;height:20px;object-fit:contain;border-radius:4px}
+.ag-esc{display:block;width:30px;height:30px;object-fit:contain;margin:4px 0 2px}
+.ag-nx[data-act]{cursor:pointer}.ag-nx[data-act]:hover{color:var(--ink,#fff)}
+.ag-mtb{margin:6px 0 0}
+.rv-esc{object-fit:contain;background:transparent}
+@media (pointer:coarse){.mt .btn.sm,.mt .seg button,.mt select,.mt input.in{min-height:44px}}
+@media (max-width:560px){.mt-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -4315,7 +4353,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       <div class="cl-st" id="cl-st"></div><button class="btn ghost cl-btn" type="button" data-act="clopen">Nube</button>
       <div class="lang wide" role="group" aria-label="Idioma" data-notr><button type="button" data-lang="es" title="Español">ES</button><button type="button" data-lang="en" title="English">EN</button><button type="button" data-lang="ru" title="Русский">RU</button></div>
       <button class="btn ghost" type="button" data-act="datos">Datos y respaldo</button>
-      <p class="ver">Versión <span data-notr>19/11 16:14</span></p>
+      <p class="ver">Versión <span data-notr>02/12 14:09</span></p>
     </div>
   </aside>
   <main class="main">
@@ -7117,6 +7155,10 @@ Object.assign(DICT,{"Informe de lesiones":["Injury report"],"Temporada #":["Seas
 Object.assign(DICT,{"Anatomía: Z-Anatomy y BodyParts3D (DBCLS) · CC BY-SA 4.0": ["Anatomy: Z-Anatomy and BodyParts3D (DBCLS) · CC BY-SA 4.0"]});
 /* inglés de los cambios del 14 y 15/11 (Juane) */
 Object.assign(DICT,{"Agenda de la semana":["Week schedule"],"Enviar por WhatsApp":["Send on WhatsApp"],"Editar la semana":["Edit the week"],"LIBRE":["OFF"],"Es lo que ve el plantel. Sale del calendario: lo que cambies acá queda también ahí. Las notas técnicas del día no se mandan.":["It's what the squad sees. It comes from the calendar: what you change here changes there too. The day's technical notes are not sent."],"Automático: hasta el próximo partido":["Automatic: until the next match"],"Qué se hace":["What we're doing"],"Nota para el plantel (opcional)":["Note for the squad (optional)"],"Nota para el plantel":["Note for the squad"],"Nota para el plantel: concentración, salida del micro…":["Note for the squad: team hotel, bus departure…"],"Enviada hoy #":["Sent today #"],"Cambios sin enviar":["Unsent changes"],"Segundo turno":["Second session"],"Alertas de carga":["Load alerts"],"Alertas de carga · aguda:crónica":["Load alerts · acute:chronic"],"# pasó el límite":["# over the limit"],"# pasaron el límite":["# over the limit"],"Pasó el límite":["Over the limit"],"Ajustar":["Adjust"],"Límite":["Limit"],"7 días: # km":["7 days: # km"],"semana promedio (28 días): # km":["average week (28 days): # km"],"La relación aguda:crónica compara los metros de los últimos 7 días con el promedio semanal de los últimos 28 (sale del GPS cargado). Entre 0,8 y 1,3 es la zona habitual; arriba de 1,5 sube el riesgo de lesión.":["The acute:chronic ratio compares the metres of the last 7 days with the weekly average of the last 28 (from the GPS loaded). Between 0.8 and 1.3 is the usual zone; above 1.5 the injury risk goes up."],"Avisar también la carga baja (menos de 0,8): para los que vuelven o no están sumando":["Also warn about low load (under 0.8): for players returning or not building up"],"Armar convocados":["Pick the squad"],"Armar los convocados":["Pick the match squad"],"Análisis del rival":["Opponent analysis"],"Responsable de armado #":["Set-up manager #"],"Equipamiento #":["Equipment #"],"Check equipamiento":["Equipment check"],"Check de equipamiento":["Equipment check"],"Convocados y cronograma":["Match squad and schedule"],"Solo convocados":["Squad only"],"Alternar":["Alternate"],"Apagado":["Off"],"Cuando armes los convocados del próximo partido, salen acá desde tres días antes.":["Once you pick the squad for the next match, it shows here from three days before."],"Convocados en la tele":["Squad on the TV"],"convocados":["called up"],"# convocados":["# called up"],"Rival a confirmar vs Ajmat":["Opponent TBC vs Akhmat"],"El partido":["The match"],"Fecha del torneo":["Matchday"],"Cómo sale el partido":["How the match reads"],"Como los elegí":["In the order I picked them"],"Orden de la lista":["List order"],"Todos los disponibles":["All available"],"Por puesto":["By position"],"Por número":["By number"],"Alfabético":["Alphabetical"],"Tocá a cada jugador para sumarlo o sacarlo. El número es el lugar en la lista.":["Tap each player to add or remove them. The number is their place in the list."],"Cronograma":["Schedule"],"Viaje completo: hotel y habitaciones":["Full trip: hotel and rooms"],"Salida al aeropuerto":["Leave for the airport"],"Descanso en habitaciones":["Rest in rooms"],"Caminata":["Walk"],"Inicio del partido":["Kick-off"],"+ Un día antes":["+ One day before"],"+ Un día después":["+ One day after"],"Borrar el cronograma":["Delete the schedule"],"Rearmar con una plantilla (reemplaza lo de arriba)":["Rebuild from a template (replaces the above)"],"Los horarios salen de la hora del partido (sin hora cargada: usa las 17:00) y después se corrigen.":["Times come from the kick-off time (with no time entered it uses 17:00) and can be adjusted afterwards."],"Visitante · avión, con video y caminata":["Away · flight, with video and walk"],"Video y entrenamiento, almuerzo, descanso y salida al aeropuerto. El día del partido: desayuno, caminata, video, comidas, salida al estadio, charla y entrada en calor.":["Video and training, lunch, rest and leaving for the airport. On match day: breakfast, walk, video, meals, leaving for the stadium, team talk and warm-up."],"Sumás cada momento con los botones de cada día.":["You add each item with each day's buttons."],"Al pie":["Footer"],"Así sale":["This is how it looks"],"Ver en la tele del vestuario":["See it on the dressing-room TV"],"Ropa de viaje: conjunto gris. Traer documento.":["Travel kit: grey tracksuit. Bring ID."],"hasta":["until"],"Domingo # de # · sin hora cargada. La hora y el rival salen del calendario.":["Sunday # # · no time entered. Time and opponent come from the calendar."],"Para entrenar":["For training"],"Sacar a todos":["Remove all"],"Mandar al director deportivo":["Send to the sporting director"],"Tocá a los que suben a entrenar y después":["Tap the ones stepping up to train and then"],". El lápiz abre la ficha del juvenil.":[". The pencil opens the youth player's card."],"Día del entrenamiento":["Training day"],"Editar a #":["Edit #"],"Clase":["Year"],"Pedido al director deportivo":["Request to the sporting director"],"director deportivo":["sporting director"],"Objetivos prefijados":["Preset objectives"],"Tensión":["Tension"],"Duración - velocidad":["Duration - speed"],"ABP":["Set pieces"],"Táctico":["Tactical"],"Fútbol ABP":["Football set pieces"],"Cambiar el horario":["Change the time"],"Empieza":["Starts"],"Automático":["Automatic"],"Por los bloques (# min)":["From the blocks (# min)"],"A mano · bloques: #":["By hand · blocks: #"],"Plano de la cancha":["Pitch plan"],"Plano de la cancha · #":["Pitch plan · #"],"Lateral de arriba":["Top touchline"],"Lateral de abajo":["Bottom touchline"],"Arrastrá cada foto a la cancha, o tocala y después tocá la cancha. Toma el color elegido arriba.":["Drag each photo onto the pitch, or tap it and then tap the pitch. It takes the colour chosen above."],"Fichas grandes":["Large counters"],"Pegar la formación de un diario":["Paste a line-up from a newspaper"],"Cancha entera":["Full pitch"],"Tres cuartos, ataca a la derecha":["Three-quarters, attacking right"],"Media cancha, ataca arriba":["Half pitch, attacking up"],"Media cancha, arco abajo":["Half pitch, goal at the bottom"],"Área, arco arriba · pelota parada":["Box, goal at the top · set piece"],"Área, arco abajo · pelota parada":["Box, goal at the bottom · set piece"],"Área de costado, arco a la derecha · pelota parada":["Side view of the box, goal on the right · set piece"],"Próximo rival":["Next opponent"],"Próximo rival · #":["Next opponent · #"],"en # días":["in # days"],"Parado táctico":["Team shape"],"Parado táctico #":["Team shape #"],"Pelota parada sin cargar":["No set pieces yet"],"# pelotas paradas":["# set pieces"],"# pelota parada":["# set piece"],"Abrir el análisis":["Open the analysis"],"Abrir en la pizarra":["Open on the board"],"← Todas las pizarras":["← All boards"],"Camiseta":["Shirt"],"Elegí el club…":["Choose the club…"],"Videos y capturas":["Videos and screenshots"],"Análisis":["Analysis"],"Plantel del rival":["Opponent's squad"],"Elegí arriba la camiseta del rival: con eso se dibujan sus jugadores en las pizarras.":["Choose the opponent's shirt above: their players are drawn on the boards with it."],"Se arma solo con la lista y el sistema":["Builds itself from the list and the system"],"Con pelota · #":["In possession · #"],"Puestos":["Positions"],"Nombres":["Names"],"Elegí el sistema y cargá la lista del rival":["Choose the system and enter the opponent's list"],"Con pelota":["In possession"],"Sin pelota":["Out of possession"],"El mismo":["The same"],"Con el Ajmat enfrente (en el parado con pelota)":["With Akhmat opposite (in the in-possession shape)"],"Rearmar":["Rebuild"],"En la pizarra se mueve, se dibujan flechas y zonas, y se anima en 3D. El orden de la lista es el de la formación: arquero, defensores de derecha a izquierda, volantes y delanteros, como sale en los diarios.":["On the board you can move players, draw arrows and zones, and animate in 3D. The list order is the line-up order: goalkeeper, defenders right to left, midfielders and forwards, as in the newspapers."],"Dónde caen sus córners y desde dónde patean, y cada jugada con sus emparejamientos":["Where their corners land and where they take free kicks from, and each set piece with its match-ups"],"Sus córners y tiros libres":["Their corners and free kicks"],"Para contar mientras mirás el video, tocá \"Contar\". La imagen sale lista para la charla.":["To count while you watch the video, tap \"Count\". The image comes out ready for the team talk."],"Contar":["Count"],"Poner en cero":["Reset to zero"],"Desde la izquierda":["From the left"],"Desde la derecha":["From the right"],"Cerrados":["Inswinging"],"Abiertos":["Outswinging"],"En corto":["Short"],"S3 · Primer palo, área chica":["S3 · Near post, six-yard box"],"S2 · Centro del área chica":["S2 · Centre of the six-yard box"],"S1 · Segundo palo, área chica":["S1 · Far post, six-yard box"],"B4 · Área, del lado del córner":["B4 · Box, corner side"],"B1 · Área, del lado contrario":["B1 · Box, far side"],"OA · Afuera del área":["OA · Outside the box"],"SC · En corto":["SC · Short"],"DESDE LA IZQUIERDA · CERRADOS":["FROM THE LEFT · INSWINGING"],"DESDE LA DERECHA · CERRADOS":["FROM THE RIGHT · INSWINGING"],"Todavía sin córners contados de este lado":["No corners counted on this side yet"],"Todavía sin tiros libres contados":["No free kicks counted yet"],"Córners desde la izquierda":["Corners from the left"],"Córners desde la derecha":["Corners from the right"],"Zonas de tiro libre":["Free-kick zones"],"Sumá las jugadas que quieran trabajar. Cada una arma su pizarra del área con los emparejamientos.":["Add the set pieces you want to work on. Each one builds its box board with the match-ups."],"+ Córner en contra":["+ Defending corner"],"+ Córner a favor":["+ Attacking corner"],"+ Tiro libre en contra":["+ Defending free kick"],"+ Tiro libre a favor":["+ Attacking free kick"],"+ Lateral largo en contra":["+ Defending long throw"],"+ Otra":["+ Other"],"Córner en contra":["Defending corner"],"Córner a favor":["Attacking corner"],"Tiro libre en contra":["Defending free kick"],"Tiro libre a favor":["Attacking free kick"],"Lateral largo en contra":["Defending long throw"],"En contra":["Defending"],"A favor":["Attacking"],"A favor o en contra":["Attacking or defending"],"Se arma sola con lo que cargás.":["It builds itself from what you enter."],"Córner":["Corner"],"Tiro libre":["Free kick"],"¿Quién patea?":["Who takes it?"],"Ajmat · marca":["Akhmat · marking"],"Ajmat · ataca":["Akhmat · attacking"],"Rival · ataca":["Opponent · attacking"],"Rival · marca":["Opponent · marking"],"Jugador del rival":["Opponent player"],"Jugador del Ajmat":["Akhmat player"],"+ Emparejamiento":["+ Match-up"],"En zona":["Zonal"],"+ Sumar jugador":["+ Add player"],"Al rechace (del rival)":["On the rebound (opponent)"],"+ Sumar del rival":["+ Add from opponent"],"Afuera, para el rebote":["Outside, for the rebound"],"En la barrera":["In the wall"],"+ Sumar a la barrera":["+ Add to the wall"],"Barrera del rival":["Opponent's wall"],"Sin barrera":["No wall"],"1 jugador":["1 player"],"Zona del tiro libre ·":["Free-kick zone ·"],"Lado del córner":["Corner side"],"Nombre de la jugada":["Set-piece name"],"Borrar la jugada":["Delete the set piece"],"Cómo lo patean, a qué palo, bloqueos, quién va al rebote":["How they take it, which post, blocks, who goes for the rebound"],"Variantes, señas, bloqueos":["Variations, signals, blocks"],"Video de la jugada":["Set-piece video"],"Subir video":["Upload video"],"Subir videos":["Upload videos"],"Capturas":["Screenshots"],"Sumar captura":["Add screenshot"],"Sumar una captura":["Add a screenshot"],"Capturas anotadas":["Annotated screenshots"],"Del rival: partidos, compactos, pelota parada":["Of the opponent: matches, highlights, set pieces"],"Subí los videos del rival desde la compu o el celular, o pegá el enlace. Cada uno puede ir a una jugada de pelota parada.":["Upload the opponent's videos from the computer or phone, or paste the link. Each one can go to a set piece."],"Los videos subidos quedan guardados en este aparato y salen en el respaldo; los enlaces se ven en cualquiera. En los subidos, pausá donde quieras y tocá \"Capturar este cuadro\" para anotarlo.":["Uploaded videos are saved on this device and go into the backup; links can be seen on any device. On uploaded ones, pause where you want and tap \"Capture this frame\" to annotate it."],"Capturar este cuadro":["Capture this frame"],"o pegala acá con Ctrl+V. También se captura un cuadro del video subido.":["or paste it here with Ctrl+V. You can also capture a frame from an uploaded video."],"Cómo juega":["How they play"],"Fortalezas":["Strengths"],"Debilidades":["Weaknesses"],"Jugadores clave":["Key players"],"Su pelota parada":["Their set pieces"],"Nuestro plan":["Our plan"],"Sistema, salida, presión, transiciones":["System, build-up, pressing, transitions"],"Lo que hay que neutralizar":["What we need to neutralise"],"Dónde se le puede hacer daño":["Where we can hurt them"],"Quiénes y por qué":["Who and why"],"Cómo patea, a qué zonas, bloqueos":["How they take them, to which zones, blocks"],"Lo que vamos a hacer":["What we're going to do"],"Los primeros 11 son los titulares":["The first 11 are the starters"],"Elegí la camiseta del rival arriba.":["Choose the opponent's shirt above."],"Es la misma lista de la pestaña Rival de la pizarra: lo que escribas acá aparece allá, y queda para la próxima vez que se juegue contra este club.":["It's the same list as the board's Opponent tab: what you type here shows there, and it's kept for the next time we play this club."],"Qué se ve en las fichas":["What the counters show"],"Imagen para la charla":["Image for the team talk"],"+ Jugador":["+ Player"],"Tocá la zona cada vez que en el video la pelota cae ahí. \"Deshacer\" saca el último.":["Tap the zone each time the ball lands there in the video. \"Undo\" removes the last one."],"Córners":["Corners"],"+# en corto":["+# short"],"Poner en cero este lado":["Reset this side to zero"],"Cercana izquierda":["Close left"],"Cercana derecha":["Close right"],"Lateral izquierda":["Wide left"],"Lateral derecha":["Wide right"],"Frontal":["Central"],"Lejana":["Long range"],"Lateral":["Throw-in"],"Las líneas punteadas unen a los de cada línea.":["Dotted lines join the players in each line."],"Lateral derecho":["Right back"],"Lateral izquierdo":["Left back"],"Pegar el texto de la formación":["Paste the line-up text"],"Cargar (reemplaza la lista)":["Load (replaces the list)"],"Imagen del plantel":["Squad image"],"Pegala con Ctrl+V, arrastrala acá o":["Paste it with Ctrl+V, drag it here or"],"Subir una imagen":["Upload an image"],"La imagen queda acá, al lado de la lista, para copiar los números y apellidos.":["The image stays here, next to the list, to copy the numbers and surnames."],"Parado táctico del rival, con pelota":["Opponent's shape, in possession"],"Parado táctico del rival, sin pelota":["Opponent's shape, out of possession"],"Córners desde la izquierda. Todavía sin córners contados de este lado":["Corners from the left. No corners counted on this side yet"],"Córners desde la derecha. Todavía sin córners contados de este lado":["Corners from the right. No corners counted on this side yet"],"Zonas de tiro libre. Todavía sin tiros libres contados":["Free-kick zones. No free kicks counted yet"],"Zonas de tiro libre. Zona elegida: #":["Free-kick zones. Selected zone: #"],"Rondo con escaneo":["Rondo with scanning"],"Crear el hábito de mirar antes de recibir, que se asocia (con un efecto chico) a pasar mejor (Jordet y otros, 2020).":["Build the habit of scanning before receiving, which is linked (with a small effect) to better passing (Jordet et al., 2020)."],"Centrales: duelo aéreo, cobertura y salida":["Centre-backs: aerial duel, cover and build-up"],"Centrales: duelo, cobertura y salida":["Centre-backs: duel, cover and build-up"],"Las tres acciones del central: duelo de cabeza, cobertura a un pase al espacio y salida limpia.":["The centre-back's three actions: heading duel, covering a ball in behind and a clean build-up."],"Circuito de pase en Y con tercer hombre":["Y passing circuit with third man"],"Pase en Y con tercer hombre":["Y pass with third man"],"Activación de calidad: pase, apoyo, descarga y tercer hombre.":["Quality activation: pass, support, lay-off and third man."],"Delanteros: desmarque de ruptura y definición":["Forwards: run in behind and finishing"],"Desmarcarse al espacio en el momento justo, sin quedar en offside, y definir.":["Run into space at the right moment, without being offside, and finish."],"Laterales y extremos: proyección, centro y repliegue":["Full-backs and wingers: overlap, cross and recovery"],"Laterales y extremos: proyección y centro":["Full-backs and wingers: overlap and cross"],"Hacer los esfuerzos del puesto: proyección larga, centro y vuelta a la posición.":["Do the position's efforts: long overlap, cross and return to position."],"Pase largo y cambio de frente":["Long pass and switch of play"],"Sostener los cambios de orientación del juego de posición con un pase largo preciso.":["Support the switches of positional play with an accurate long pass."],"Rombo de pases con control orientado":["Passing diamond with directional first touch"],"Recibir perfilado y orientar con el primer toque para jugar hacia adelante.":["Receive side-on and direct the first touch to play forward."],"Volantes: ida y vuelta con pase entre líneas":["Midfielders: box-to-box with pass between the lines"],"Volantes: ida y vuelta entre líneas":["Midfielders: box-to-box between the lines"],"Recibir entre líneas, girar, jugar y volver a la posición defensiva.":["Receive between the lines, turn, play and get back into defensive position."],"1 vs 1 defensivo en carril":["1 v 1 defending in a lane"],"Base de cualquier presión: perfilarse, orientar hacia afuera y recuperar con el cuerpo.":["The basis of any press: get side-on, show outside and win it back with the body."],"Defensa de centros":["Defending crosses"],"Defender el centro: posición entre la pelota y el arco, el primer palo y el despeje.":["Defend the cross: position between ball and goal, near post and clearance."],"Juego aéreo y segundas pelotas":["Aerial play and second balls"],"Ganar el duelo aéreo y, sobre todo, la segunda pelota.":["Win the aerial duel and, above all, the second ball."],"Repliegue tras pérdida: regla de 5″":["Recovery after losing the ball: 5″ rule"],"Repliegue tras pérdida (5″)":["Recovery after losing the ball (5″)"],"Después de perder la pelota: presionar 5″ o volver detrás de la línea de la pelota.":["After losing the ball: press for 5″ or get back behind the line of the ball."],"Juego 9 vs 9 en tres cuartos":["9 v 9 game on three-quarters of the pitch"],"Llenar el hueco entre el 8 vs 8 de media cancha y la cancha entera: carrera de alta intensidad con forma de partido.":["Fill the gap between 8 v 8 on half a pitch and the full pitch: high-intensity running in a match format."],"Conducción en velocidad con cambio de ritmo":["Dribbling at speed with change of pace"],"Unir la velocidad con la acción con pelota: conducir rápido, frenar y volver a acelerar.":["Link speed with the ball: dribble fast, brake and accelerate again."],"Sprint curvo por los dos perfiles":["Curved sprint on both sides"],"Entrenar el sprint en curva: según Loturco y otros (2020), cerca del 85 % de los sprints máximos del fútbol de élite son curvos.":["Train curved sprinting: according to Loturco et al. (2020), about 85 % of maximal sprints in elite football are curved."],"Córner ofensivo con bloqueos":["Attacking corner with blocks"],"Ordenar la pelota parada a favor por variante y por ejecutor.":["Organise attacking set pieces by variation and taker."],"Defensa del córner del rival":["Defending the opponent's corner"],"Ensayar los emparejamientos y la zona contra las variantes que muestra el video del rival.":["Rehearse the match-ups and the zone against the variations shown in the opponent's video."],"Penales con rutina y presión":["Penalties with routine and pressure"],"Que cada pateador tenga su rutina y la sostenga con presión, y que el arquero ensaye con el estudio de los pateadores del rival.":["Each taker has a routine and keeps it under pressure, and the goalkeeper rehearses with the study of the opponent's takers."],"Tiro libre lateral en contra: línea y barrera":["Defending a wide free kick: line and wall"],"Tiro libre lateral en contra":["Defending a wide free kick"],"Defender el centro desde un costado: altura de la línea, barrera y rebote.":["Defend the cross from a wide position: line height, wall and rebound."],"Blocaje y caídas":["Catching and diving"],"Afirmar la técnica de base del puesto: blocaje frontal, caídas a ras y a media altura, y la segunda acción.":["Consolidate the position's basic technique: frontal catch, low and mid-height dives, and the second action."],"Distribución con la mano y largo con el pie":["Distribution by hand and long with the foot"],"Primera acción de la transición: sacar rápido y preciso con la mano o con el pie.":["First action of the transition: release quickly and accurately with hand or foot."],"Mano a mano y achique":["One-on-ones and narrowing the angle"],"Resolver el mano a mano: cuándo salir, cómo achicar el ángulo y cuándo quedarse parado.":["Deal with one-on-ones: when to come out, how to narrow the angle and when to stay up."],"Reacción a desvíos y remates cercanos":["Reaction to deflections and close-range shots"],"Activación del arquero en la previa: reflejos y manos en remates cercanos.":["Goalkeeper's pre-match activation: reflexes and hands on close-range shots."],"Que el arquero domine el área en los centros: decidir, avisar y salir.":["The goalkeeper commands the box on crosses: decide, call and come out."],"# min · # × # por lado / pausa #":["# min · # × # per side / rest #"],"# min · # a # repeticiones por variante":["# min · # to # reps per variation"],"# min · # × # córners":["# min · # × # corners"],"# min · Tanda de 5 + muerte súbita":["# min · Shoot-out of 5 + sudden death"],"# min · # × # por arquero":["# min · # × # per goalkeeper"],"# min · # series de # centros":["# min · # sets of # crosses"]});
+/* pizarra táctil: inglés */
+Object.assign(DICT,{"Elemento elegido": ["Selected item"]});
+/* partido del MD y escudo: inglés */
+Object.assign(DICT,{"Otro (lo escribo)": ["Other (I'll type it)"], "Como querés que aparezca": ["As you want it to appear"], "A confirmar": ["To be confirmed"], "Torneo y fecha": ["Competition and round"], "Clausura · Fecha 14": ["Clausura · Round 14"], "Escudo": ["Crest"], "Sin escudo": ["No crest"], "Queda guardado para este club.": ["Saved for this club."], "Mientras no haya escudo, se ve la camiseta.": ["Until there is a crest, the shirt is shown."], "Subir imagen": ["Upload image"], "Pegar imagen": ["Paste image"], "¿Quitar el escudo?": ["Remove the crest?"], "Zoom": ["Zoom"], "Usar este recorte": ["Use this crop"], "Arrastrá para acomodar el escudo": ["Drag to position the crest"], "Arrastrá la imagen para que el escudo quede centrado en el cuadrado.": ["Drag the image so the crest is centred in the square."], "Partido guardado": ["Match saved"], "Eso no es una imagen.": ["That is not an image."], "No pude abrir la imagen.": ["I could not open the image."], "No hay ninguna imagen copiada.": ["There is no copied image."], "Copiá la imagen y pegala con Ctrl+V (o mantené apretado y Pegar).": ["Copy the image and paste it with Ctrl+V (or long-press and Paste)."], "Elegí el club o escribí el nombre del rival.": ["Choose the club or type the opponent name."], "Gimnasia (Mendoza)": ["Gimnasia (Mendoza)"], "Estudiantes (Río Cuarto)": ["Estudiantes (Río Cuarto)"]});
 /* AQ sin nube ni traductor por internet: textos nuevos */
 Object.assign(DICT,{"Objetivos, ejercicios, partes, novedades y planes se traducen solos al idioma elegido: en pantalla, en los PDF, en Excel y en WhatsApp. Se traducen dentro de este aparato, con el traductor que trae Chrome: el texto no sale del aparato. En otros navegadores, lo escrito a mano queda en el idioma original. Lo ya traducido queda guardado en este navegador.": ["Goals, exercises, reports, updates and plans are translated automatically into the chosen language: on screen, in PDFs, in Excel and on WhatsApp. Translation happens on this device, with Chrome’s built-in translator: the text never leaves the device. In other browsers, handwritten text stays in its original language. Anything already translated is kept in this browser."], "Este Chrome no pudo descargar los idiomas: lo escrito a mano queda en el idioma original.": ["This Chrome could not download the languages: handwritten text stays in its original language."], "Este navegador no tiene traductor propio: lo escrito a mano queda en el idioma original.": ["This browser has no built-in translator: handwritten text stays in its original language."], "El día antes y el mismo día aparece arriba en Hoy, con el botón para mandarle el saludo por WhatsApp, y un aviso al abrir la app.": ["The day before and on the day it shows at the top of Today, with a button to send the greeting on WhatsApp, plus a notice when the app opens."], "Cada traslado del cronograma (salida, vuelo, micro, salida al estadio, regreso) es un control. Se marca en este aparato.": ["Each leg of the schedule (departure, flight, bus, departure to the stadium, return) is a check. Ticks are saved on this device."], "Se marca en este aparato.": ["Ticks are saved on this device."], "Todavía no contestó. Se carga en el modo tablet de Bienestar.": ["Hasn't answered yet. It is entered in Wellness tablet mode."], "Pasá la tablet en el vestuario: cada uno toca su nombre y contesta en 20 segundos.": ["Pass the tablet around the dressing room: each player taps his name and answers in 20 seconds."], "Descargalos con este botón y guardá el archivo en un lugar seguro: con él se pueden recuperar. Mientras tanto la app muestra los datos de ejemplo y no guarda nada, para no tocar los tuyos.": ["Download them with this button and keep the file somewhere safe: it can be used to recover them. Meanwhile the app shows sample data and saves nothing, so yours stays untouched."]});
 Object.assign(DICT,{"Recortar caras":["Crop faces","Вырезать лица"],"Tocá la cara de cada jugador":["Tap each player's face","Нажмите на лицо каждого игрока"],
@@ -7692,7 +7734,7 @@ function stInfo(o){o=o||{};var d=o.days||{},k=Object.keys(d);return {prog:k.filt
 function stTxt(i){return i.prog+' días con programa, '+i.partes+' partes, '+i.piz+' pizarras'}
 window.addEventListener('error',function(e){if(ERRN++<5)logEv('Error: '+(e&&e.message||'')+(e&&e.lineno?' (línea '+e.lineno+')':''))});
 /* si había datos que no se podían abrir y la persona elige empezar de nuevo o restaurar, se vuelve a guardar (lo ilegible quedó aparte) */
-function snapBefore(why){if(LOADFAIL){logEv('Dejó de lado los datos que no se podían abrir ('+why+').');LOADFAIL=null;return}if(S&&!isEx(S))snapPut('antes de '+why+' '+Date.now(),JSON.stringify(S))}
+function snapBefore(why){if(LOADFAIL){logEv('Dejó de lado los datos que no se podían abrir ('+why+').');LOADFAIL=null;return}if(S){snapPut('antes de '+why+' '+Date.now(),JSON.stringify(S));logEv('Se guardó una copia completa antes de '+why+'.')}}
 /* ── Copias automáticas: aparte, en su propia base, una por hora; quedan las de los últimos 2 días y una por día hasta 14 días ── */
 var SNAPDB=null,SNAPT=0;
 /* si la base existe pero sin el almacén (la creó otra página), se abre una versión nueva que lo agrega */
@@ -8678,7 +8720,7 @@ function cnMarks(m,cn){var used={},P=m.players;
 /* rótulos pegados a un jugador */
 function cnTagKey(it){return [Math.round(it[1]*10),Math.round(it[2]*10),String(it[3]||'')].join('|')}
 function cnTags(m,cn,items){cn.tags=[];cn.tagSet={};
-  items.forEach(function(it){if(!it||it[0]!=='tag'||!String(it[3]||'').trim())return;var bi=-1,bd=4.5,ai=-1,ad=4.5;m.players.forEach(function(p,i){var d=Math.hypot(p.x-it[1],p.y-it[2]);if(d<bd){bd=d;bi=i}if(cn.att&&p.t===cn.att&&d<ad){ad=d;ai=i}});if(ai>-1)bi=ai;if(bi<0)return;
+  items.forEach(function(it){if(!it||(it[0]!=='tag'&&it[0]!=='txt')||!String(it[3]||'').trim())return;var bi=-1,bd=4.5,ai=-1,ad=4.5;m.players.forEach(function(p,i){var d=Math.hypot(p.x-it[1],p.y-it[2]);if(d<bd){bd=d;bi=i}if(cn.att&&p.t===cn.att&&d<ad){ad=d;ai=i}});if(ai>-1)bi=ai;if(bi<0)return;
     var p=m.players[bi],end=p.seg.length?cnLastEnd(p)+0.7:(cn.head!=null?cn.head+0.5:2.5),yel=cn.goal&&cn.goal.scorer===bi;
     if(bi===cn.assist&&cn.kick!=null)end=Math.max(end,cn.kick+0.5);if(yel)end=cn.goal.t+2.4;if(p.mark!=null)end=Math.max(end,cnLastEnd(p));
     cn.tags.push({it:it,pi:bi,off:[it[1]-p.x,it[2]-p.y],a:0.15,b:Math.min(end,m.T-0.2),txt:String(it[3]),yel:!!yel});cn.tagSet[cnTagKey(it)]=1})}
@@ -8858,7 +8900,7 @@ function dgPaint(c,W,H,m,t,tilt){
     c.beginPath();c.arc(s[0],s[1]-lf,r2,0,Math.PI*2);c.fillStyle=col;c.fill();c.lineWidth=3*Math.max(.8,k);c.setLineDash([]);c.strokeStyle='rgba(255,255,255,.92)';c.stroke();
     if(p.l){c.fillStyle=p.t==='y'||p.t==='w'||p.t==='g'?'#0B1526':'#fff';c.font='bold '+Math.round(16*k*(tilt?1.15:1))+'px Arial, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(p.l,s[0],s[1]-lf+1)}
   });
-  late.forEach(function(it){if(it[0]==='txt')text(it[3],it[1],it[2],it[4],it[5]);else if(it[0]==='tag'&&!(m.cn&&m.cn.tagSet&&m.cn.tagSet[cnTagKey(it)]))text(it[3],it[1],it[2],15,null,true)});
+  late.forEach(function(it){if(m.cn&&m.cn.tagSet&&m.cn.tagSet[cnTagKey(it)])return;if(it[0]==='txt')text(it[3],it[1],it[2],it[4],it[5]);else if(it[0]==='tag')text(it[3],it[1],it[2],15,null,true)});
   try{cnPaint2D(c,W,H,m,t,P,tilt)}catch(e){}
   c.restore();
 }
@@ -9232,7 +9274,7 @@ function m3Build(cv,items,TL,C){
   var XS=3.15,MP=P.map(function(p){var m=XB?m3XPlayer(p[3],p[4]||'',C):m3Player(p[3],p[4]||'',C);m.root.scale.setScalar(m.xb?XS:SC);if(m.num){m.num.scale.setScalar(XS*0.5);scene.add(m.num)}m.ring.scale.setScalar(SC*0.9);m.glow.scale.setScalar(SC*0.9);if(m.badge)m.badge.scale.set(1.05*SC*0.8,1.05*SC*0.8,1);pbM3Face(m,p);scene.add(m.root);scene.add(m.ring);scene.add(m.glow);if(m.badge)scene.add(m.badge);return m});
   var BS=1.25,nb=TL.balls||1,balls=[];for(var bi=0;bi<nb;bi++){var bm=new T.Mesh(G.ball,new T.MeshStandardMaterial({map:m3BallTex(),roughness:0.45}));bm.castShadow=true;bm.scale.setScalar(BS);scene.add(bm);var bsh=new T.Mesh(G.disc,new T.MeshBasicMaterial({color:'#000',transparent:true,opacity:0.32,depthWrite:false}));bsh.rotation.x=-Math.PI/2;scene.add(bsh);balls.push([bm,bsh])}
   /* textos y etiquetas */
-  items.forEach(function(it){if(it[0]!=='txt'&&it[0]!=='tag')return;if(it[0]==='tag'&&TL.cn&&TL.cn.m&&TL.cn.m.cn&&TL.cn.m.cn.tagSet&&TL.cn.m.cn.tagSet[cnTagKey(it)])return;var tx=String(it[3]||'');if(!tx)return;if(typeof TR==='function')tx=TR(tx);var tex=m3Label(tx,it[0]==='tag',C.accent),sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false,transparent:true})),hh=it[0]==='tag'?2.4:Math.max(1.7,(it[4]||14)/14*1.9);sp.scale.set(hh*tex.userData.w/tex.userData.h,hh,1);sp.position.set(it[1]-50,it[0]==='tag'?1.6:0.9,it[2]-32.5);sp.renderOrder=12;scene.add(sp)});
+  items.forEach(function(it){if(it[0]!=='txt'&&it[0]!=='tag')return;if(TL.cn&&TL.cn.m&&TL.cn.m.cn&&TL.cn.m.cn.tagSet&&TL.cn.m.cn.tagSet[cnTagKey(it)])return;var tx=String(it[3]||'');if(!tx)return;if(typeof TR==='function')tx=TR(tx);var tex=m3Label(tx,it[0]==='tag',C.accent),sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false,transparent:true})),hh=it[0]==='tag'?2.4:Math.max(1.7,(it[4]||14)/14*1.9);sp.scale.set(hh*tex.userData.w/tex.userData.h,hh,1);sp.position.set(it[1]-50,it[0]==='tag'?1.6:0.9,it[2]-32.5);sp.renderOrder=12;scene.add(sp)});
   /* estelas de pase (juega solo) y flechas dibujadas */
   var dashW=m3DashTex('#ffffff',1),dashY=m3DashTex('#FFE14D',0),solidW=m3DashTex('#ffffff',0);
   var TRL=(TL.trails||[]).map(function(tr){var m=new T.Mesh(G.strip,new T.MeshBasicMaterial({map:(tr.shot?dashY:dashW).clone(),transparent:true,opacity:0,depthWrite:false}));m.material.map.needsUpdate=true;m.rotation.x=-Math.PI/2;m.visible=false;scene.add(m);return {tr:tr,m:m}});
@@ -9774,7 +9816,7 @@ function render(){
   var pv=U.priv?'<div class="banner"><p><b>Puede que estés en una ventana privada.</b> <span>Lo que cargues se borra al cerrarla. Abrí la app en una ventana normal.</span></p></div>':'';
   if(CP.ok&&!isEx(S)&&U.view==='panel'&&(!CP.dir||CP.perm!=='granted'))pv=(!CP.dir?'<div class="banner"><p><b>Activá la copia automática en tu compu.</b> <span>Si se borran los datos del navegador, no perdés nada.</span></p><button class="btn pri" type="button" data-act="cppick">Elegir la carpeta</button></div>':'<div class="banner"><p><b>Copia en la compu en pausa.</b> <span>El navegador pide permiso de nuevo.</span></p><button class="btn pri" type="button" data-act="cpgrant">Seguir copiando</button></div>')+pv;
   var ib=U.view==='panel'&&ONWEB&&!isInstalled()&&!uiGet('instNo',false)?'<div class="banner"><p><b>Instalá la app en este aparato.</b> <span>Queda con su ícono, se abre sin el navegador y funciona sin internet.</span></p><div class="row">'+(INSTALLP?'<button class="btn pri" type="button" data-act="install">Instalar</button>':'<button class="btn pri" type="button" data-act="instwhy">Cómo instalarla</button>')+'<button class="btn ghost" type="button" data-act="instno">Ahora no</button></div></div>':'';
-  var banner=pv+bk+ib+(S.demo?'<div class="banner"><p><b>Demostración para el Ajmat.</b> El plantel y el calendario son reales; las cargas, el GPS y las novedades son de ejemplo, para mostrar cómo funciona.</p><button class="btn pri" type="button" data-act="startclub" data-confirm="Confirmar: borrar el ejemplo">Empezar con el plantel del Ajmat</button></div>':'');
+  var banner=pv+bk+ib+(S.demo?'<div class="banner"><p><b>Demostración para el Ajmat.</b> El plantel y el calendario son reales; las cargas, el GPS y las novedades son de ejemplo, para mostrar cómo funciona.</p><button class="btn pri" type="button" data-act="startclub" data-confirm="Confirmar: se guarda una copia y se empieza con el plantel">Empezar con el plantel del Ajmat</button></div>':'');
   var view=$('#view');view.innerHTML=banner+(CARGA_V.indexOf(U.view)>-1?cargaTabs():'')+v.fn();paintCoach();var ctb=$('.ctabs',view),cta=ctb&&$('a.on',ctb);if(cta)ctb.scrollLeft=Math.max(0,cta.offsetLeft-(ctb.clientWidth-cta.offsetWidth)/2);
   hydrateImgs(view);paintStatus();
 }
@@ -11440,10 +11482,10 @@ function dataDrawer(){
   var mc=window.AQ_I18N&&AQ_I18N.mtConfig?AQ_I18N.mtConfig():{on:false,email:''},ms=window.AQ_I18N&&AQ_I18N.mtStatus?AQ_I18N.mtStatus():{n:0,eng:'',err:''};
   h+='<div class="sect"><h3><span class="mk"></span>Traducción de lo escrito</h3><label class="check"><input type="checkbox" id="cf-mt"'+(mc.on?' checked':'')+'>Traducir automáticamente lo que se escribe a mano</label><input type="hidden" id="cf-mtmail" value=""><p class="note">Objetivos, ejercicios, partes, novedades y planes se traducen solos al idioma elegido: en pantalla, en los PDF, en Excel y en WhatsApp. Se traducen dentro de este aparato, con el traductor que trae Chrome: el texto no sale del aparato. En otros navegadores, lo escrito a mano queda en el idioma original. Lo ya traducido queda guardado en este navegador.</p><p class="note">'+(ms.err==='cupo'?'<b>Se terminó el cupo gratuito de hoy.</b> <span>Agregá un correo o seguí mañana.</span> ':ms.err==='red'?'<b>No hay conexión con el traductor.</b> ':'')+'<span>Traducciones guardadas: '+ms.n+'</span></p><div class="row"><button class="btn pri" type="button" data-act="savecfg">Guardar cambios</button>'+(window.AQ_I18N&&AQ_I18N.hasChrome?'<button class="btn" type="button" data-act="mtchrome">Activar el traductor de Chrome</button>':'')+(ms.n?'<button class="btn ghost" type="button" data-act="mtclear">Borrar traducciones guardadas</button>':'')+'</div></div>';
   h+='<div class="sect"><h3><span class="mk"></span>Respaldo</h3><p class="note">Todo queda guardado en este navegador, con fotos y videos. Descargá un respaldo cada semana y guardalo en el Drive: con ese archivo recuperás todo en otra compu o en el celular. Si hay videos subidos, el respaldo sale en .zip.</p><div class="row"><button class="btn" type="button" data-act="backup">Descargar respaldo</button><button class="btn" type="button" data-act="restore">Restaurar respaldo</button><button class="btn" type="button" data-act="exportcsv">Exportar GPS a Excel (CSV)</button></div>'+(S.lastBackup?'<p class="note">Último respaldo descargado: '+esc(dShort(iso(new Date(S.lastBackup))))+'.</p>':'')+'</div>';
-  h+='<div class="sect"><h3><span class="mk"></span>Copias automáticas</h3><p class="note">La app guarda sola una copia cada hora en este navegador (las de los últimos 2 días y una por día hasta 14 días). Si algo se borra o sale mal, volvés a una copia anterior. No reemplaza al respaldo: si se borran los datos del navegador, las copias también se borran.</p><div class="list" id="snaps"><p class="note">Buscando copias…</p></div><p class="note"><a href="diagnostico.html" target="_blank" rel="noopener">Diagnóstico de datos</a>: si algo falla, esta página muestra lo que hay guardado en este navegador, sin cambiar nada.</p></div>';
+  h+='<div class="sect"><h3><span class="mk"></span>Copias automáticas</h3><p class="note">La app guarda sola una copia cada hora en este navegador (las de los últimos 2 días y una por día hasta 14 días). Si algo se borra o sale mal, volvés a una copia anterior. No reemplaza al respaldo: si se borran los datos del navegador, las copias también se borran.</p><div class="list" id="snaps"><p class="note">Buscando copias…</p></div><p class="note"><a href="diagnostico.html">Diagnóstico de datos</a>: muestra todo lo que hay guardado en este aparato, también las copias de días anteriores, y se lo manda a Seba con un botón. No cambia nada.</p></div>';
   h+='<div class="sect"><h3><span class="mk"></span>Planillas en Excel</h3><div class="row"><button class="btn" type="button" data-act="xlsplantel">Plantel</button><button class="btn" type="button" data-act="xlsgps">GPS</button><button class="btn" type="button" data-act="xlsevals">Evaluaciones</button><button class="btn" type="button" data-act="xlsweek" data-d="'+mon(TODAY)+'">Programa de esta semana</button></div></div>';
   h+=cpSect();
-  h+='<div class="sect"><h3><span class="mk"></span>Plantel y datos</h3><div class="row"><button class="btn" type="button" data-act="startclub" data-confirm="Confirmar: borrar todo y empezar de cero">Empezar con el plantel del Ajmat</button><button class="btn ghost" type="button" data-act="wipe" data-confirm="Confirmar: borrar todo">Borrar todos los datos</button><button class="btn ghost" type="button" data-act="loaddemo" data-confirm="Confirmar: volver a la demo">Restablecer la demo</button></div></div>';
+  h+='<div class="sect"><h3><span class="mk"></span>Plantel y datos</h3><div class="row"><button class="btn" type="button" data-act="startclub" data-confirm="Confirmar: se guarda una copia y se empieza de cero">Empezar con el plantel del Ajmat</button><button class="btn ghost" type="button" data-act="wipe" data-confirm="Confirmar: se guarda una copia y se borra todo">Borrar todos los datos</button><button class="btn ghost" type="button" data-act="loaddemo" data-confirm="Confirmar: se guarda una copia y se carga el ejemplo">Restablecer la demo</button></div></div>';
   h+='</div><div class="dfoot"><button class="btn" type="button" data-act="close">Cerrar</button></div>';
   openDrawer(h);snapPaint();
 }
@@ -11707,7 +11749,7 @@ Object.assign(ACT,{
     var added=0;list.forEach(function(o){if(S.players.some(function(p){return loose(p.name)===loose(o.name)}))return;S.players.push({id:uid('p'),num:o.num==null?'':o.num,name:o.name,alt:'',pos:o.pos,status:'ok',vref:''});added++});
     U.pasteOpen=false;persist();render();toast(added+(added===1?' jugador agregado':' jugadores agregados')+(list.length>added?' · '+(list.length-added)+' ya estaban':''))},
   loadclub:function(){var add=0;CLUB.forEach(function(x){if(S.players.some(function(p){return +p.num===x[0]||loose(p.name)===loose(x[1])}))return;S.players.push({id:uid('p'),num:x[0],name:x[1],alt:x[2],pos:x[3],status:'ok',vref:'',photo:CLUB_PH[x[0]]?'club:'+x[0]:''});add++});clubBirth(S);addFixtures(S);if(!S.team.name||S.team.name==='Mi equipo'){S.team.name='Ajmat Grozni';S.team.season=S.team.season||'2026-27'}persist();render();toast(add+' jugadores cargados')},
-  startclub:function(t){if(!armed(t))return;snapBefore('empezar con el plantel');var old=allImgIds();S=clubState();old.forEach(imgDel);persist();closeDrawer();U.day=TODAY;goView('plantel');toast('Plantel cargado: '+S.players.length+' jugadores. Ya podés armar el programa y cargar el GPS.')},
+  startclub:function(t){if(!armed(t))return;snapBefore('empezar con el plantel');S=clubState();persist();closeDrawer();U.day=TODAY;goView('plantel');toast('Plantel cargado: '+S.players.length+' jugadores. Ya podés armar el programa y cargar el GPS.')},
   /* carga */
   pickfile:function(){$('#f-gps').value='';$('#f-gps').click()},
   pasteimp:function(){pasteDrawer()},
@@ -11745,8 +11787,8 @@ Object.assign(ACT,{
   backup:function(){toast('Preparando el respaldo…');makeBackup().then(function(r){saveFile(r.name,r.data,r.mime);S.lastBackup=Date.now();logEv('Descargó un respaldo.');persist();render();if(r.nv)setTimeout(function(){toast('El respaldo es un .zip con '+r.nv+(r.nv===1?' video':' videos')+'. Para restaurarlo, elegí ese mismo archivo.')},2200)}).catch(function(){toast('No pude armar el respaldo.')})},
   restore:function(){$('#f-backup').value='';$('#f-backup').click()},
   exportcsv:function(){saveFile('GPS_'+TODAY+'.csv',csvAll(),'text/csv')},
-  wipe:function(t){if(!armed(t))return;snapBefore('borrar todo');var team=S.team,old=allImgIds();S=blank();S.team={name:team.name&&!/demo/i.test(team.name)?team.name:'Mi equipo',season:team.season||''};old.forEach(imgDel);persist();closeDrawer();U.pasteOpen=true;goView('plantel');toast('Datos borrados. Empezá por el plantel.')},
-  loaddemo:function(t){if(!armed(t))return;snapBefore('cargar el ejemplo');S=demoExtra(clubDemo());persist();closeDrawer();render();toast('Ejemplo cargado')}
+  wipe:function(t){if(!armed(t))return;if(!bcAdmin()){toast('Esto lo hace solo un administrador.');return}snapBefore('borrar todo');var team=S.team;S=blank();S.team={name:team.name&&!/demo/i.test(team.name)?team.name:'Mi equipo',season:team.season||''};persist();closeDrawer();U.pasteOpen=true;goView('plantel');toast('Datos borrados. Empezá por el plantel.')},
+  loaddemo:function(t){if(!armed(t))return;if(!bcAdmin()){toast('Esto lo hace solo un administrador.');return}snapBefore('cargar el ejemplo');S=demoExtra(clubDemo());persist();closeDrawer();render();toast('Ejemplo cargado')}
 });
 Object.assign(CHG,{
   cddate:function(t){if(t.value){U.cargaDate=t.value;render()}},
@@ -14522,6 +14564,13 @@ Object.assign(ACT,{
 });
 CHG.infp=function(t){U.infP=t.value;render()};
 
+
+/* ── Nota larga (pedido de Juane 20/11): cuadros de texto que crecen solos ── */
+function ppRows(v){v=String(v||'');var n=0;v.split('\n').forEach(function(l){n+=1+Math.floor(l.length/56)});return Math.max(2,Math.min(14,n))}
+function ppGrow(t){if(!t||!t.style)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('pp-grow'))ppGrow(t)},true);
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('pp-grow'))ppGrow(t)},true);
+
 /* ── Copia automática en la compu (AQ, 12/11/2026) ──
    Lo guardado en el navegador se pierde si alguien borra "cookies y datos de sitios". Por eso:
    1) se le pide al navegador que no borre los datos por su cuenta (falta de espacio, Safari sin uso);
@@ -15781,7 +15830,7 @@ function tvHtml(){var C=tvCfg(),now=tvNow(),x=S.days[TODAY],train=x&&isTrain(x.t
   h+='</aside></main>';
   /* semana */
   if(C.wk!==false){var mon=addD(TODAY,-((pd(TODAY).getDay()+6)%7));h+='<footer class="tv-wk">'+[0,1,2,3,4,5,6].map(function(i){var d=addD(mon,i),y=S.days[d],m=y&&y.match||{},cls=(d===TODAY?' today':'')+(d<TODAY?' past':'')+(y&&y.type==='partido'?' match':'')+(!y||y.type==='descanso'?' rest':'');
-    return '<div class="tv-wd'+cls+'"><span>'+esc(cap(DOW[pd(d).getDay()]))+' '+pd(d).getDate()+(tvMd(d)?'<em>'+esc(tvMd(d))+'</em>':'')+'</span><b>'+(y?(y.type==='partido'?'vs '+esc(m.rival||'Rival'):esc(TYPES[y.type].s||TYPES[y.type].l)):'—')+'</b><small>'+(y&&y.time?esc(y.time)+' h':y&&y.type==='partido'&&m.cond?(m.cond==='L'?'Local':'Visitante'):'&nbsp;')+'</small></div>'}).join('')+'</footer>'}
+    return '<div class="tv-wd'+cls+'"><span>'+esc(cap(DOW[pd(d).getDay()]))+' '+pd(d).getDate()+(tvMd(d)?'<em>'+esc(tvMd(d))+'</em>':'')+'</span><b>'+(y?(y.type==='partido'?'vs '+esc(m.rival||'Rival'):esc(TYPES[y.type].s||TYPES[y.type].l)):'—')+'</b><small>'+(y&&y.time?esc(y.time)+' h':y&&y.type==='partido'&&m.cond?(m.cond==='L'?'Local':'Visitante'):'&nbsp;')+'</small>'+(y&&y.ag&&String(y.ag.n||'').trim()?'<i class="tv-n" data-notr>'+esc(String(y.ag.n).trim())+'</i>':'')+'</div>'}).join('')+'</footer>'}
   return h+'</div>'}
 /* abrir en toda la pantalla: se ajusta sola a la tele y se actualiza cada minuto */
 /* si no entra todo, se achica de a poco: primero la lista de la semana de cumpleaños, después los detalles de los avisos, y en el programa los últimos bloques */
@@ -16716,6 +16765,7 @@ function pbFsBar(){var f=BD.field,cur=f==='halfL'?'half':(f==='areaL'||f==='area
   return '<div class="pbfs" id="pbfs" role="toolbar" aria-label="'+esc(TR('Pantalla completa'))+'"><div class="pbfs-seg">'+seg.map(function(o){var on=cur===o[0],ud=(o[0]==='half'||o[0]==='area')&&on?'<i aria-hidden="true">'+(f==='areaR'?'→':/L$/.test(f)?'↓':'↑')+'</i>':'';
       return '<button type="button" class="'+(on?'on':'')+'" data-act="pbfld" data-v="'+o[0]+'" title="'+esc(TR(o[2]))+'" aria-pressed="'+on+'">'+TR(o[1])+ud+'</button>'}).join('')+'</div>'+
     '<button type="button" class="pbfs-b" data-act="bdundo" title="'+esc(TR('Deshacer'))+'" aria-label="'+esc(TR('Deshacer'))+'"'+(BD.anim?' disabled':'')+'>'+PB_SVG(PB_IC.undo)+'</button>'+
+    '<button type="button" class="pbfs-b" data-act="bdredo" title="'+esc(TR('Rehacer'))+'" aria-label="'+esc(TR('Rehacer'))+'"'+(BD.anim||!(BD.redo&&BD.redo.length)?' disabled':'')+'>'+PB_SVG('<path d="m15 7 5 5-5 5"/><path d="M20 12H9a5 5 0 0 0 0 10h3"/>')+'</button>'+
     '<button type="button" class="pbfs-b" data-act="bdanim">'+(BD.anim?PB_SVG(PB_IC.pen)+'<span>'+TR('Dibujar')+'</span>':PB_SVG(PB_IC.play)+'<span>'+TR('Animar')+'</span>')+'</button>'+
     '<button type="button" class="pbfs-b'+(PB.np?'':' on')+'" data-act="pbpanel" aria-pressed="'+!PB.np+'">'+PB_SVG(PB_IC.team)+'<span>'+TR('Plantel')+'</span></button>'+
     '<button type="button" class="pbfs-b pbfs-x" data-act="pbfs" title="'+esc(TR('Salir de pantalla completa'))+'">'+PB_SVG(PB_IC.ex)+'<span>'+TR('Salir')+'</span></button></div>'+
@@ -16855,7 +16905,8 @@ function agHome(){var days=agDays(),r=agRange(),A=agSt(),rows=days.map(agRow),ca
       '<span class="ag-dw">'+esc(o.d===TODAY?'Hoy':DOW[dt.getDay()])+'</span><b class="ag-dn">'+dt.getDate()+'</b>'+
       '<span class="ag-k">'+(o.k==='libre'?'&nbsp;':esc(o.k==='partido'?(o.rival?'vs '+o.rival:'Partido'):o.k?AG_KL[o.k]:'A confirmar'))+'</span>'+
       (o.k==='libre'?'<b class="ag-t lib">Libre</b>':o.h?'<b class="ag-t">'+esc(o.h)+'</b>'+(o.h2?'<b class="ag-t2">y '+esc(o.h2)+'</b>':''):'<b class="ag-t nd">—</b>')+
-      (o.n?'<small class="ag-n">'+esc(o.n)+'</small>':'')+'</li>'}).join('')+'</ol>';
+      (o.n?'<small class="ag-n" data-notr>'+esc(o.n)+'</small>':'')+'</li>'}).join('')+'</ol>';
+  var lg=rows.filter(function(o){return o.n&&(o.n.indexOf('\n')>-1||o.n.length>48)});if(lg.length)h+='<ul class="ag-ns" aria-label="Notas para el plantel">'+lg.map(function(o){return '<li><b>'+esc(agDia(o.d))+'</b><span data-notr>'+esc(o.n)+'</span></li>'}).join('')+'</ul>';
   var nx=agNext(r);if(nx)h+='<p class="ag-nx"><span>Próximo partido</span>'+esc(cap(dLong(nx.d)))+(nx.h?' · '+esc(nx.h)+' h':'')+' · vs '+esc(nx.rival||'rival a definir')+(nx.cond?' ('+esc(nx.cond)+')':'')+(nx.comp?' · '+esc(nx.comp):'')+'</p>';
   return h+'</section>'}
 if(typeof VIEWS!=='undefined'&&VIEWS.panel&&typeof VIEWS.panel.fn==='function'){var agPan0=VIEWS.panel.fn;VIEWS.panel.fn=function(){var a='';try{a=agHome()}catch(e){console.error(e)}return a+agPan0.apply(this,arguments)}}
@@ -16868,7 +16919,7 @@ function agEdRow(d){var o=agRow(d),md=mdLabel(d),x=S.days[d];
   else{h+='<div class="seg ag-ks" role="group" aria-label="Qué se hace">'+AG_K.map(function(k){var on=o.k===k[0];return '<button type="button" class="'+(on?'on':'')+'" data-act="agk" data-d="'+d+'" data-v="'+k[0]+'" aria-pressed="'+on+'">'+k[1]+'</button>'}).join('')+'</div>';
     if(o.k&&o.k!=='libre')h+='<div class="ag-ef"><label class="ag-tm"><span>Hora</span><select class="in" data-chg="agf" data-d="'+d+'" data-f="time">'+timeOpts(o.h,'—')+'</select></label>'+
       (o.k!=='viaje'?'<label class="ag-tm"><span>2.º turno</span><select class="in" data-chg="agf" data-d="'+d+'" data-f="h2">'+timeOpts(o.h2,'—')+'</select></label>':'')+'</div>'}
-  if(o.k)h+='<input class="in ag-ni" type="text" maxlength="60" data-chg="agf" data-d="'+d+'" data-f="n" value="'+esc(o.n)+'" placeholder="'+(o.k==='partido'?'Nota para el plantel: concentración, salida del micro…':'Nota para el plantel (opcional)')+'" aria-label="Nota para el plantel">';
+  if(o.k)h+='<textarea class="in ag-ni pp-grow" rows="'+ppRows(o.n)+'" data-chg="agf" data-d="'+d+'" data-f="n" placeholder="'+(o.k==='partido'?'Nota para el plantel: concentración, salida del micro…':'Nota para el plantel (opcional)')+'" aria-label="Nota para el plantel">'+esc(o.n)+'</textarea>';
   if(x&&o.k==='libre'&&x.plan&&x.plan.blocks&&x.plan.blocks.length)h+='<p class="ag-w">Tenía un programa cargado: queda guardado en el día.</p>';
   return h+'</div>'}
 function agEdHTML(){var r=agRange(),A=agSt(),man=!!(A.d0&&A.d1&&A.d1>=TODAY);
@@ -16889,38 +16940,48 @@ function agText(){var r=agRange(),rows=agDays().map(agRow),nm=(S.team&&S.team.na
   rows.forEach(function(o){var s='\n*'+agDia(o.d)+'* · ';
     if(o.k==='libre')s+='Libre';else if(o.k==='partido')s+='Partido'+(o.rival?' vs '+o.rival+(o.cond?' ('+o.cond+')':''):'')+(o.h?' · '+o.h+' h':'');
     else if(o.k)s+=AG_KL[o.k]+(o.h?' · '+agHoras(o)+' h':'');else s+='A confirmar';
-    if(o.n)s+=' — '+o.n;t+=s});
+    if(o.n)s+=o.n.indexOf('\n')>-1?'\n'+o.n:' — '+o.n;t+=s});
   var nx=agNext(r);if(nx)t+='\n\nPróximo partido: '+cap(dLong(nx.d))+(nx.h?' · '+nx.h+' h':'')+' · vs '+(nx.rival||'rival a definir')+(nx.cond?' ('+nx.cond+')':'');
   return t}
 function agFit(x,s,w){if(x.measureText(s).width<=w)return s;while(s.length>1&&x.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
 /* imagen 1080 de ancho, un renglón por día: el horario es lo más grande, los libres quedan rayados y el partido en oscuro */
-function agDraw(x,crest){var W=1080,r=agRange(),rows=agDays().map(agRow),nx=agNext(r),HH=330,RH=rows.length>8?128:148,FH=nx?136:0,H=HH+rows.length*RH+FH,G='#E5202E';
+function agWrapN(x,t,mw){var L=[];String(t||'').split('\n').forEach(function(par){var w=par.split(/\s+/).filter(Boolean),c='';if(!w.length){L.push('');return}
+  w.forEach(function(p){var tt=c?c+' '+p:p;if(x.measureText(tt).width>mw&&c){L.push(c);c=p}else c=tt});if(c)L.push(c)});
+  while(L.length&&!L[L.length-1])L.pop();return L.map(function(l){return x.measureText(l).width>mw?agFit(x,l,mw):l})}
+/* imagen 1080 de ancho, un renglón por día: el horario es lo más grande, los libres quedan rayados y el partido en oscuro.
+   La nota del día, si no entra al lado del tipo de día, va abajo en renglones y el día crece lo que haga falta (20/11). */
+function agDraw(x,crest){var W=1080,r=agRange(),rows=agDays().map(agRow),nx=agNext(r),HH=330,RH=rows.length>8?128:148,FH=nx?136:0,G='#E5202E',NL=34,NX=247;
   try{G=(getComputedStyle(document.documentElement).getPropertyValue('--red')||G).trim()||G}catch(e){}
   var F=function(w,s){return w+' '+s+'px Geist, "Hanken Grotesk", Arial, sans-serif'};
+  /* primero se mide cada día */
+  var hsOf=function(o){return o.k&&o.k!=='libre'?agHoras(o):''};
+  rows.forEach(function(o){var lib=o.k==='libre',hs=hsOf(o);x.font=hs.length>6?F(800,52):F(800,76);
+    var tw=lib?200:hs?x.measureText(hs).width:40,sw=W-72-tw-40-NX,sub=agSub(o)+(o.n?' · '+o.n:'');x.font=F(500,23);
+    o._sw=sw;o._nl=[];if(o.n&&(o.n.indexOf('\n')>-1||x.measureText(sub).width>sw)){x.font=F(600,24);o._nl=agWrapN(x,o.n,W-72-NX)}
+    o._h=RH+(o._nl.length?o._nl.length*NL+18:0)});
+  var H=HH+rows.reduce(function(a,o){return a+o._h},0)+FH;
   x.canvas.width=W;x.canvas.height=H;x.textBaseline='alphabetic';
   var g=x.createLinearGradient(0,0,W,HH);g.addColorStop(0,'#551015');g.addColorStop(.6,G);g.addColorStop(1,'#932028');x.fillStyle=g;x.fillRect(0,0,W,HH);
   if(crest){var cs=118;try{x.drawImage(crest,W-60-cs,60,cs,cs*crest.naturalHeight/crest.naturalWidth||cs)}catch(e){}}
   x.fillStyle='rgba(255,255,255,.78)';x.font=F(600,20);try{x.letterSpacing='4.5px'}catch(e){}x.fillText(String((S.team&&S.team.name)||'').toUpperCase(),72,92);try{x.letterSpacing='0px'}catch(e){}
   x.fillStyle='#fff';x.font=F(800,70);x.fillText('Agenda de la semana',72,180);x.font=F(500,30);x.fillStyle='rgba(255,255,255,.88)';x.fillText(agRangeTxt(r),72,232);
-  rows.forEach(function(o,i){var y=HH+i*RH,lib=o.k==='libre',mt=o.k==='partido',dt=pd(o.d),cy=y+RH/2;
-    if(mt){x.fillStyle='#26090B';x.fillRect(0,y,W,RH)}else if(lib){x.fillStyle='#F8F9FB';x.fillRect(0,y,W,RH);x.save();x.beginPath();x.rect(0,y,W,RH);x.clip();x.strokeStyle='#E8ECF3';x.lineWidth=12;for(var k=-RH;k<W+RH;k+=32){x.beginPath();x.moveTo(k,y+RH);x.lineTo(k+RH,y);x.stroke()}x.restore()}else{x.fillStyle='#fff';x.fillRect(0,y,W,RH)}
+  var y=HH;
+  rows.forEach(function(o,i){var RT=o._h,lib=o.k==='libre',mt=o.k==='partido',dt=pd(o.d),cy=y+RH/2;
+    if(mt){x.fillStyle='#26090B';x.fillRect(0,y,W,RT)}else if(lib){x.fillStyle='#F8F9FB';x.fillRect(0,y,W,RT);x.save();x.beginPath();x.rect(0,y,W,RT);x.clip();x.strokeStyle='#E8ECF3';x.lineWidth=12;for(var k=-RT;k<W+RT;k+=32){x.beginPath();x.moveTo(k,y+RT);x.lineTo(k+RT,y);x.stroke()}x.restore()}else{x.fillStyle='#fff';x.fillRect(0,y,W,RT)}
     if(i>0){x.fillStyle=mt?'#122137':'#E4E9F0';x.fillRect(0,y,W,2)}
     var ink=mt?'#FFFFFF':lib?'#8B97A8':'#26090B',soft=mt?'rgba(255,255,255,.7)':lib?'#A4ADBA':'#586475';
     x.fillStyle=ink;x.font=F(800,RH>140?78:68);x.textAlign='left';x.fillText(String(dt.getDate()),72,cy+(RH>140?27:24));
-    var sub=agSub(o)+(o.n?' · '+o.n:''),hasSub=!lib;
-    x.font=F(650,32);x.fillText(agDow(o.d),247,hasSub?cy-6:cy+11);
-    var tw=0,hs=o.k&&!lib?agHoras(o):'',tFont=hs.length>6?F(800,52):F(800,76);
+    var below=o._nl.length>0,sub=below?agSub(o):agSub(o)+(o.n?' · '+o.n:''),hasSub=!lib||below,hs=hsOf(o);
+    x.font=F(650,32);x.fillText(agDow(o.d),NX,hasSub?cy-6:cy+11);
     x.textAlign='right';
-    if(lib){x.fillStyle='#8B97A8';x.font=F(700,44);try{x.letterSpacing='6px'}catch(e){}x.fillText('LIBRE',W-72+6,cy+15);try{x.letterSpacing='0px'}catch(e){}tw=200}
-    else if(hs){x.fillStyle=mt?'#FFFFFF':G;x.font=tFont;x.fillText(hs,W-72,cy+(hs.length>6?18:27));tw=x.measureText(hs).width}
-    else{x.fillStyle='#A4ADBA';x.font=F(700,40);x.fillText('—',W-72,cy+14);tw=40}
-    x.textAlign='left';if(hasSub){var sw=W-72-tw-40-247;x.fillStyle=mt?'#E07A81':soft;x.font=F(500,23);
-      /* si la nota no entra al lado del tipo de día, va en un tercer renglón */
-      if(o.n&&x.measureText(sub).width>sw){var dy=RH>140?0:-4;x.clearRect(0,0,0,0);x.fillStyle=mt?'#26090B':lib?'#F8F9FB':'#fff';x.fillRect(240,y+4,sw+10,RH-8);
-        x.fillStyle=ink;x.font=F(650,32);x.fillText(agDow(o.d),247,cy-20+dy);x.fillStyle=mt?'#E07A81':soft;x.font=F(500,22);x.fillText(agFit(x,agSub(o),sw),247,cy+12+dy);
-        x.fillStyle=mt?'rgba(255,255,255,.85)':'#243246';x.font=F(600,22);x.fillText(agFit(x,o.n,sw),247,cy+42+dy)}
-      else x.fillText(agFit(x,sub,sw),247,cy+30)}});
-  if(nx){var y2=HH+rows.length*RH;x.fillStyle='#26090B';x.fillRect(0,y2,W,FH);x.fillStyle='#E07A81';x.font=F(600,18);try{x.letterSpacing='4px'}catch(e){}x.fillText('PRÓXIMO PARTIDO',72,y2+54);try{x.letterSpacing='0px'}catch(e){}
+    if(lib){x.fillStyle='#8B97A8';x.font=F(700,44);try{x.letterSpacing='6px'}catch(e){}x.fillText('LIBRE',W-72+6,cy+15);try{x.letterSpacing='0px'}catch(e){}}
+    else if(hs){x.fillStyle=mt?'#FFFFFF':G;x.font=hs.length>6?F(800,52):F(800,76);x.fillText(hs,W-72,cy+(hs.length>6?18:27))}
+    else{x.fillStyle='#A4ADBA';x.font=F(700,40);x.fillText('—',W-72,cy+14)}
+    x.textAlign='left';
+    if(hasSub&&!(lib&&below)){x.fillStyle=mt?'#E07A81':soft;x.font=F(500,23);x.fillText(agFit(x,sub,o._sw),NX,cy+30)}
+    if(below){x.fillStyle=mt?'rgba(255,255,255,.9)':'#243246';x.font=F(600,24);o._nl.forEach(function(l,k){x.fillText(l,NX,y+RH+6+k*NL)})}
+    y+=RT});
+  if(nx){var y2=y;x.fillStyle='#26090B';x.fillRect(0,y2,W,FH);x.fillStyle='#E07A81';x.font=F(600,18);try{x.letterSpacing='4px'}catch(e){}x.fillText('PRÓXIMO PARTIDO',72,y2+54);try{x.letterSpacing='0px'}catch(e){}
     x.fillStyle='#fff';x.font=F(700,32);x.fillText(agFit(x,cap(dLong(nx.d))+(nx.h?' · '+nx.h+' h':'')+' · vs '+(nx.rival||'rival a definir')+(nx.cond?' ('+nx.cond+')':''),W-144),72,y2+98)}
   return H}
 function agPng(cb){var go=function(crest){var c=document.createElement('canvas'),x=c.getContext('2d');agDraw(x,crest);c.toBlob(function(b){cb(b)},'image/png')};
@@ -16946,7 +17007,7 @@ Object.assign(ACT,{
 });
 Object.assign(CHG,{
   agf:function(t){if(!agCan())return;var d=t.getAttribute('data-d'),f=t.getAttribute('data-f'),x=S.days[d];if(!x)return;var v=String(t.value||'').trim();
-    if(f==='time'){x.time=v;if(v&&agKind(x)!=='partido')AG.lastH=v}else{if(!x.ag)x.ag={};x.ag[f]=f==='n'?v.slice(0,60):v}agTouch();agRefresh()},
+    if(f==='time'){x.time=v;if(v&&agKind(x)!=='partido')AG.lastH=v}else{if(!x.ag)x.ag={};x.ag[f]=f==='n'?v.slice(0,2000):v}agTouch();agRefresh()},
   agr:function(t){var A=agSt(),r=agRange(),v=t.value,k=t.getAttribute('data-v');if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;
     var d0=k==='d0'?v:r[0],d1=k==='d1'?v:r[1];if(d1<d0){if(k==='d0')d1=d0;else d0=d1}if(dd(d0,d1)>13){if(k==='d0')d1=addD(d0,13);else d0=addD(d1,-13)}A.d0=d0;A.d1=d1;agTouch();agRefresh()}
 });
@@ -17024,7 +17085,7 @@ var CVC={ink:'#310B0E',mu:'#6B798D',ln:'rgba(107,15,21,.14)',g:'#E5202E',g1:'#9B
 function cvF(w,s,f){return w+' '+s+'px '+(f==='d'?'"Big Shoulders Display", Impact, sans-serif':f==='m'?'"Geist Mono", ui-monospace, monospace':'Geist, "Hanken Grotesk", sans-serif')}
 function cvLs(x,px){try{x.letterSpacing=px+'px'}catch(e){}}
 function cvFit(x,t,mw,w,s,f,min){var z=s;x.font=cvF(w,z,f);while(z>(min||12)&&x.measureText(t).width>mw){z-=1;x.font=cvF(w,z,f)}if(x.measureText(t).width>mw){var u=String(t);while(u.length>1&&x.measureText(u+'…').width>mw)u=u.slice(0,-1);return u+'…'}return t}
-function cvWrap(x,t,mw){var w=String(t).split(/\s+/),L=[],c='';w.forEach(function(p){var tt=c?c+' '+p:p;if(x.measureText(tt).width>mw&&c){L.push(c);c=p}else c=tt});if(c)L.push(c);return L}
+function cvWrap(x,t,mw){var L=[];String(t).split('\n').forEach(function(par){var w=par.split(/\s+/).filter(Boolean),c='';if(!w.length){L.push('');return}w.forEach(function(p){var tt=c?c+' '+p:p;if(x.measureText(tt).width>mw&&c){L.push(c);c=p}else c=tt});if(c)L.push(c)});while(L.length&&!L[L.length-1])L.pop();return L}
 function cvRR(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function cvIcon(x,k,cx,cy,s,col,lw){var d=CV_IC[k]||CV_IC.otro;if(typeof Path2D==='undefined')return;x.save();x.translate(cx-s/2,cy-s/2);x.scale(s/24,s/24);x.strokeStyle=col;x.lineWidth=lw||2;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(d));x.restore()}
 function cvCrestAt(x,im,a,b,h,al){if(!im||!im.naturalWidth)return;x.save();x.globalAlpha=al==null?1:al;x.drawImage(im,a,b,h*im.naturalWidth/im.naturalHeight,h);x.restore()}
@@ -17043,7 +17104,9 @@ function cvPaintV(c,D,crest){var W=1080,PX=64,x=c.getContext('2d');c.width=W;c.h
   var dc=D.days.length>1?2:1,cw=dc===2?(W-PX*2-56)/2:W-PX*2,lw=cw-52-18-104-12;
   var dayH=D.days.map(function(o){var h=86;o.R=o.items.map(function(it){var R=cvRowH(x,it,lw);h+=R.h+8;return R});return h});
   var cronH=0;for(var i=0;i<dayH.length;i+=dc)cronH+=Math.max.apply(null,dayH.slice(i,i+dc))+24;
-  var HH=420,convH=n?110+rows*RH+20:0,cronT=D.days.length?110+cronH:0,FH=110,H=HH+convH+cronT+FH+30;
+  var HH=420,convH=n?110+rows*RH+20:0,cronT=D.days.length?110+cronH:0,FH=110;
+  x.font=cvF(650,23);var rw0=D.pf?x.measureText(D.pf).width:0;x.font=cvF(500,23);var NLv=D.nota?cvWrap(x,D.nota,W-PX*2-rw0-40):[];FH=Math.max(110,NLv.length*30+70);
+  var H=HH+convH+cronT+FH+30;
   c.height=H;x=c.getContext('2d');x.fillStyle=CVC.paper;x.fillRect(0,0,W,H);
   /* encabezado */
   var g=x.createLinearGradient(0,0,W,HH);g.addColorStop(0,CVC.g1);g.addColorStop(1,CVC.gd);x.fillStyle=g;x.fillRect(0,0,W,HH);
@@ -17070,7 +17133,7 @@ function cvPaintV(c,D,crest){var W=1080,PX=64,x=c.getContext('2d');c.width=W;c.h
   /* pie */
   var fy=H-FH;x.fillStyle=CVC.gd;x.fillRect(0,fy,W,FH);x.font=cvF(500,23);x.fillStyle='rgba(246,238,226,.9)';
   var right=D.pf||'',rw=0;if(right){x.font=cvF(650,23);rw=x.measureText(right).width;x.textAlign='right';x.fillStyle='#FFFFFF';x.fillText(right,W-PX,fy+FH/2+8);x.textAlign='left'}
-  if(D.nota){x.font=cvF(500,23);x.fillStyle='rgba(246,238,226,.9)';var L=cvWrap(x,D.nota,W-PX*2-rw-40).slice(0,2);L.forEach(function(l,i){x.fillText(l,PX,fy+FH/2+8-(L.length-1)*15+i*30)})}
+  if(D.nota){x.font=cvF(500,23);x.fillStyle='rgba(246,238,226,.9)';var L=cvWrap(x,D.nota,W-PX*2-rw-40);L.forEach(function(l,i){x.fillText(l,PX,fy+FH/2+8-(L.length-1)*15+i*30)})}
   else if(!right){x.font=cvF(500,18,'m');cvLs(x,4);x.fillStyle='rgba(246,238,226,.7)';x.fillText(('Cronograma sujeto a cambios').toUpperCase(),PX,fy+FH/2+6);cvLs(x,0)}
   return c}
 /* horizontal (tele del vestuario, 1920 × 1080): a la izquierda los convocados, a la derecha el cronograma */
@@ -17091,14 +17154,15 @@ function cvPaintH(c,D,crest){var W=1920,H=1080,LW=760,PX=72,x=c.getContext('2d')
   var dc=Math.min(2,Math.max(1,D.days.length)),gap=60,cw=(RWd-gap*(dc-1))/dc,lw=cw-56-18-104-12,y0=210;
   var groups=[];for(var k=0;k<D.days.length;k+=dc)groups.push(D.days.slice(k,k+dc));
   var need=0;groups.forEach(function(gr){var m=0;gr.forEach(function(o){var h=78;o.R=o.items.map(function(it){var R=cvRowH(x,it,lw);h+=R.h+8;return R});m=Math.max(m,h)});need+=m+20});
-  var sc=Math.min(1,(H-y0-70)/Math.max(1,need));
+  x.font=cvF(500,22);var NLh=D.nota?cvWrap(x,D.nota,RWd):[];if(D.pf)NLh.push(D.pf);var resH=NLh.length?NLh.length*28+30:0;
+  var sc=Math.min(1,(H-y0-70-resH)/Math.max(1,need));
   x.save();x.translate(RX,y0);x.scale(sc,sc);var yy0=0;
   groups.forEach(function(gr){var gh=0;gr.forEach(function(o,j){var a=j*(cw+gap)/sc,yy=yy0,cww=cw/sc;
       x.fillStyle=CVC.ink;x.font=cvF(800,44,'d');x.fillText(o.lb.toUpperCase(),a,yy+40);if(o.md){var tw=x.measureText(o.lb.toUpperCase()).width;x.font=cvF(500,17,'m');x.fillStyle=CVC.g;cvLs(x,2);x.fillText(o.md,a+tw+14,yy+38);cvLs(x,0)}
       x.fillStyle=CVC.ln;x.fillRect(a,yy+56,cww,2);yy+=74;o.items.forEach(function(it,m){cvRow(x,it,a,yy,cww,o.R[m]);yy+=o.R[m].h+8});gh=Math.max(gh,yy-yy0)});
     yy0+=gh+20});
   x.restore();
-  if(D.nota||D.pf){x.font=cvF(500,22);x.fillStyle=CVC.mu;x.fillText(cvFit(x,[D.nota,D.pf].filter(Boolean).join('  ·  '),RWd,500,22),RX,H-40)}
+  if(NLh.length){x.font=cvF(500,22);x.fillStyle=CVC.mu;NLh.forEach(function(l,k){x.fillText(cvFit(x,l,RWd,500,22),RX,H-40-(NLh.length-1-k)*28)})}
   return c}
 function cvPaint(c,D,crest,fmt){return fmt==='h'?cvPaintH(c,D,crest):cvPaintV(c,D,crest)}
 function cvFonts(){var f=typeof chFonts==='function'?chFonts():Promise.resolve();var more=document.fonts&&document.fonts.load?Promise.all(['800 46px "Big Shoulders Display"','650 27px Geist','500 20px "Geist Mono"','600 16px "Geist Mono"'].map(function(s){return document.fonts.load(s).catch(function(){})})):Promise.resolve();return Promise.all([f,more])}
@@ -17154,7 +17218,7 @@ function cvHtml(){var md=CVS.md,c=cvOf(md),n=cvN(md),grp=cvGrpIds(md),x=S.days[m
     '<div class="cv-qk"><button type="button" data-act="cvall">Todos los disponibles</button>'+(grp&&grp.length?'<button type="button" data-act="cvgrp">Los del grupo Convocados ('+grp.length+')</button>':'')+'<button type="button" data-act="cvnone" data-confirm="¿Sacar a todos? Tocá de nuevo">Ninguno</button></div>'+
     '<p class="ch-hint">Tocá a cada jugador para sumarlo o sacarlo. El número es el lugar en la lista.</p><div id="cv-pls">'+cvPlHtml(md)+'</div></section>';
   var cr='<section class="ch-card cv-cr"><div class="cv-h"><p class="ch-lb">Cronograma</p><span class="cv-sp"></span><button class="ch-link" type="button" data-act="cvtrip">Viaje completo: hotel y habitaciones</button></div>'+cvCronHtml(md)+'</section>';
-  var ft='<section class="ch-card"><p class="ch-lb">Al pie</p><label class="ch-f"><span>Nota para el plantel (opcional)</span><input class="ch-in" data-inp="cvf" data-k="nota" value="'+esc(c.nota||'')+'" placeholder="Ropa de viaje: conjunto gris. Traer documento."></label>'+
+  var ft='<section class="ch-card"><p class="ch-lb">Al pie</p><label class="ch-f"><span>Nota para el plantel (opcional)</span><textarea class="ch-in pp-grow" rows="'+ppRows(c.nota)+'" data-inp="cvf" data-k="nota" placeholder="Ropa de viaje: conjunto gris. Traer documento.">'+esc(c.nota||'')+'</textarea></label>'+
     '<label class="ch-f"><span>Firma (opcional)</span><input class="ch-in" data-inp="cvf" data-k="pf" value="'+esc(c.pf||'')+'" placeholder="Cuerpo técnico"></label></section>';
   return dHead('Convocados y cronograma',esc(cvVs(md)))+'<div class="dbody ch cv"><div class="ch-grid"><div class="ch-form">'+hd+pl+cr+ft+'</div>'+
     '<aside class="ch-side"><div class="ch-sh"><p class="ch-lb">Así sale</p><div class="ch-seg" role="group" aria-label="Formato"><button type="button" data-act="cvfmt" data-v="v" aria-pressed="'+!V+'">Celular</button><button type="button" data-act="cvfmt" data-v="h" aria-pressed="'+V+'">Tele</button></div></div>'+
@@ -17246,7 +17310,7 @@ Object.assign(CHG,{
   cvaddx:function(t){if(t.value)cvAddItem(t.getAttribute('data-day'),t.value)}
 });
 Object.assign(INP,{
-  cvf:function(t){var c=cvOf(CVS.md),k=t.getAttribute('data-k');c[k]=t.value.slice(0,k==='nota'?160:80);clearTimeout(CVS.pt);CVS.pt=setTimeout(function(){persist()},400);cvDraw()}
+  cvf:function(t){var c=cvOf(CVS.md),k=t.getAttribute('data-k');c[k]=t.value.slice(0,k==='nota'?2000:80);clearTimeout(CVS.pt);CVS.pt=setTimeout(function(){persist()},400);cvDraw()}
 });
 
 /* ═════ Ajustes de la charla con el PF ═════
@@ -17596,7 +17660,7 @@ if(RV_OK){
 /* ── datos ── */
 function rvNorm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9() ]+/g,' ').replace(/\s+/g,' ').trim()}
 /* el club por el nombre del rival del calendario ("Central Córdoba" → Central Córdoba (SdE); "Gimnasia Mendoza" no es Gimnasia (LP)) */
-function rvKitFor(name){var n=rvNorm(name),nw=n.split(' ').filter(Boolean);if(!n)return '';var ex='',sub=[];
+function rvKitFor(name){var n=rvNorm(name),nw=n.split(' ').filter(Boolean);if(!n)return '';var AL={'gimnasia mendoza':'x:gimnasia-mza','gimnasia de mendoza':'x:gimnasia-mza','gimnasia y esgrima mendoza':'x:gimnasia-mza','gimnasia y esgrima de mendoza':'x:gimnasia-mza','gimnasia (mendoza)':'x:gimnasia-mza','estudiantes rio cuarto':'x:estudiantes-rc','estudiantes de rio cuarto':'x:estudiantes-rc','estudiantes (rio cuarto)':'x:estudiantes-rc','estudiantes (rc)':'x:estudiantes-rc'};if(AL[n])return AL[n];var ex='',sub=[];
   PB_KITS.forEach(function(r){var full=rvNorm(r[1]),q=/\(/.test(full),base=full.replace(/\(.*?\)/g,'').trim(),bw=base.split(' ');
     if(base===n||full===n){ex=ex||'x:'+r[0];return}
     if(nw.every(function(w){return bw.indexOf(w)>-1}))sub.push('x:'+r[0]);
@@ -17872,7 +17936,7 @@ function rvRivOpts(md,sel,ph){var ros=rvRos(md);return '<option value="">'+esc(p
 function rvShirtB(md,num){var c=rvCode(md),K=c?pbKit(c):null;return '<span class="rv-sh" style="--a:'+(K?K.a:'#888')+';--b:'+(K?K.b:'#fff')+'">'+esc(num==null?'':num)+'</span>'}
 function rvBanner(){var md=rvNext();if(!md)return '<section class="panel rv-ban off"><div class="rv-bt"><p class="eyebrow">Próximo rival</p><h2>Sin partido cargado</h2><p>Cargá el próximo partido en el calendario para armar el análisis del rival.</p></div></section>';
   var r=S.days[md].riv||{},code=rvCode(md),m=S.days[md].match||{},n=rvDays(md),ab=(r.abp||[]).length,pr=0;(r.abp||[]).forEach(function(s){pr+=(s.pairs||[]).filter(function(q){return q[0]&&q[1]}).length});
-  return '<section class="panel rv-ban" data-act="rvopen">'+(code?'<img class="rv-bsh" src="'+pbShirtURL(code,'')+'" alt="">':'<span class="rv-bsh nk"></span>')+
+  return '<section class="panel rv-ban" data-act="rvopen">'+(escURL(escKey(md))?'<img class="rv-bsh rv-esc" src="'+escURL(escKey(md))+'" alt="">':code?'<img class="rv-bsh" src="'+pbShirtURL(code,'')+'" alt="">':'<span class="rv-bsh nk"></span>')+
     '<div class="rv-bt"><p class="eyebrow">Próximo rival · '+esc(cap(dShort(md)))+(S.days[md].time?' · '+esc(S.days[md].time)+' h':'')+(m.cond?' · '+(m.cond==='L'?'Local':'Visitante'):'')+(n>=0?' · '+(n===0?'hoy':n===1?'mañana':'en '+n+' días'):'')+'</p><h2>'+esc(rvName(md))+'</h2>'+
     '<p class="rv-bs">'+[r.sis?'Parado táctico '+esc(r.sis)+(r.sis2&&r.sis2!==r.sis?' / '+esc(r.sis2)+' sin pelota':''):'',ab?ab+(ab===1?' pelota parada':' pelotas paradas'):'Pelota parada sin cargar',pr?pr+(pr===1?' emparejamiento':' emparejamientos'):''].filter(Boolean).join(' · ')+'</p></div>'+
     '<button class="btn pri" type="button" data-act="rvopen">Abrir el análisis</button></section>'}
@@ -17919,7 +17983,7 @@ function rvView(){var md=rvMd();
   var top='<div class="rv-top"><button class="btn ghost sm" type="button" data-act="rvback">← Todas las pizarras</button><span class="spacer"></span>'+(md?'<label class="rv-msel"><span>Partido</span><select class="in" data-chg="rvmd">'+rvMatchOpts(md)+'</select></label>':'')+'</div>';
   if(!md)return top+'<section class="panel">'+empty('Sin partido cargado','Cargá el próximo partido en el calendario para armar el análisis del rival.','')+'</section>';
   var r=rvOf(md),x=S.days[md],m=x.match||{},code=rvCode(md),n=rvDays(md),ros=rvRos(md),named=ros.filter(function(q){return q[1]}).length,nv=rvVids(md).length+r.caps.length;
-  var h=top+'<section class="rv-hero">'+(code?'<img class="rv-hsh" src="'+pbShirtURL(code,'')+'" alt="">':'')+'<div class="rv-ht"><p class="eyebrow">'+(md===rvNext()?'Próximo rival':'Rival')+(m.comp?' · '+esc(m.comp):'')+'</p><h2>'+esc(rvName(md))+'</h2>'+
+  var h=top+'<section class="rv-hero">'+(escURL(escKey(md))?'<img class="rv-hsh rv-esc" src="'+escURL(escKey(md))+'" alt="">':code?'<img class="rv-hsh" src="'+pbShirtURL(code,'')+'" alt="">':'')+'<div class="rv-ht"><p class="eyebrow">'+(md===rvNext()?'Próximo rival':'Rival')+(m.comp?' · '+esc(m.comp):'')+'</p><h2>'+esc(rvName(md))+'</h2>'+
     '<p>'+esc([m.cond==='L'?'Local':m.cond==='V'?'Visitante':'',cap(dLong(md)),x.time?x.time+' h':'',m.venue||''].filter(Boolean).join(' · '))+'</p>'+
     '<label class="rv-kit"><span>Camiseta</span><select class="in" data-chg="rvkit">'+rvKitOpts(code)+'</select></label></div>'+
     (n>=0?'<div class="rv-cd"><b>'+(n===0?'Hoy':n)+'</b>'+(n>0?'<span>'+(n===1?'día':'días')+'</span>':'')+'</div>':'')+'</section>';
@@ -19242,7 +19306,7 @@ function bPanel0(){
 }
 function bPanelRefresh(){var p=$('#bd-panel');if(p)p.innerHTML=bPanel()}
 function bFit0(){var st=$('#bd-stage'),cv=BD&&BD.cv;if(!st||!cv)return;var r=st.getBoundingClientRect(),w=Math.max(200,Math.min(r.width-8,(r.height-8)*800/520));cv.style.width=Math.floor(w)+'px';cv.style.height=Math.floor(w*520/800)+'px'}
-function bPush(){if(BD){BD.tplKey=null;BD.redo=[];var rd=$('[data-act=bdredo]');if(rd)rd.disabled=true}BD.hist.push(JSON.stringify({f:BD.field,i:BD.items}));if(BD.hist.length>60)BD.hist.shift();BD.dirty=true;var u=$('[data-act=bdundo]');if(u)u.disabled=false}
+function bPush(){if(BD){BD.tplKey=null;BD.redo=[];$$('[data-act=bdredo]').forEach(function(rd){rd.disabled=true})}BD.hist.push(JSON.stringify({f:BD.field,i:BD.items}));if(BD.hist.length>60)BD.hist.shift();BD.dirty=true;$$('[data-act=bdundo]').forEach(function(u){if(!BD||!BD.anim)u.disabled=false})}
 function bPt(e){var r=BD.cv.getBoundingClientRect();return [bClamp((e.clientX-r.left)/r.width*100,100),bClamp((e.clientY-r.top)/r.height*65,65)]}
 function bBind(){
   var cv=BD.cv;if(!cv||BD.anim)return;
@@ -19586,6 +19650,51 @@ Object.assign(ACT,{
 });
 
 /* ═════════════════════════ INICIO ═════════════════════════ */
+/* ═════ Lo cargado sobre el ejemplo no se pierde nunca (20/11/2026) ═════
+   Antes: con datos de ejemplo, la app los renovaba cada día (si el ejemplo no era de hoy) y lo que la persona había
+   cargado encima quedaba escondido en una copia aparte. Pasó con Gaby y con Lean.
+   Ahora: antes de renovar, la app vuelve a armar el ejemplo de ese día y lo compara con lo que hay. Si son iguales,
+   renueva como siempre. Si hay algo distinto (algo cargado o cambiado por la persona), NO renueva: deja todo como está y
+   marca el estado (S.exTocado), para que el resto de la app lo sepa. También se marca en el momento en que alguien carga
+   algo sobre el ejemplo (al guardar después de tocar la pantalla).
+   Los códigos internos al azar (ejercicios, bloques, juveniles…) no cuentan, y tampoco las listas que la app crea sola
+   al abrir una pantalla (juveniles, cuerpo médico, agenda vacía). Ante cualquier duda, no renueva. */
+function exN(x){var UID=/^[a-z][a-z0-9]{7,12}$/,isU=function(s){return typeof s==='string'&&UID.test(s)&&/\d/.test(s)&&/[a-z].*[a-z]/.test(s.slice(1))};
+  if(Array.isArray(x))return x.map(exN);
+  if(x&&typeof x==='object'){var ks=Object.keys(x).filter(function(k){return ['id','_by','_at','lib','saved'].indexOf(k)<0});
+    if(ks.length&&ks.every(function(k){return /^[a-z][a-z0-9]{8,11}$/.test(k)})&&ks.some(isU))return ks.map(function(k){return JSON.stringify(exN(x[k]))}).sort();
+    var o={};ks.sort().forEach(function(k){o[k]=exN(x[k])});return o}
+  return isU(x)?'#':x}
+function exVacio(v){return v==null||(Array.isArray(v)&&!v.length)||(typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(function(k){return exVacio(v[k])}))}
+function exJ(x){return JSON.stringify(exVacio(x)?null:exN(x))}
+/* el día con los bloques del programa nombrados por su lugar (B0, B1…), así el parte se compara bien */
+/* lo que la app arma sola al abrir el análisis del rival o los convocados de un día, sin que nadie cargue nada */
+var EX_DEF={riv:{abp:[],an:{},sis:'4-4-2',oSis:'4-3-3',tacA:true,tac2A:true,caps:[],env:{},tlz:{},code:''},conv:{ids:[],fecha:'',vs:'',ord:'pos',nota:'',pf:''}};
+function exSinDef(x){var o=JSON.parse(JSON.stringify(x));Object.keys(EX_DEF).forEach(function(k){var v=o[k],d=EX_DEF[k];if(!v||typeof v!=='object')return;
+  Object.keys(v).forEach(function(f){if(f in d&&JSON.stringify(v[f])===JSON.stringify(d[f]))delete v[f]});if(!Object.keys(v).length)delete o[k]});return o}
+function exDia(x){if(!x)return x;x=exSinDef(x);var t=JSON.stringify(x);((x.plan&&x.plan.blocks)||[]).forEach(function(b,i){if(b&&b.id)t=t.split('"'+b.id+'"').join('"B'+i+'"')});return JSON.parse(t)}
+/* lo que la app crea sola al abrir pantallas, sin que nadie cargue nada */
+function exDefecto(k,v){if(k==='medStaff')return (v||[]).every(function(x){return !x.n&&!x.x});
+  if(k==='juvSeed')return true;
+  if(k==='juv'&&typeof JV_SEED!=='undefined'&&Array.isArray(v)){var A=JV_SEED.map(function(a){return JSON.stringify(exN({div:a[0],n:a[1],full:a[2]||'',pos:a[3]||'',cl:a[4]||'',num:'',tp:'',nota:''}))}).sort(),B=v.map(function(x){return JSON.stringify(exN(x))}).sort();return JSON.stringify(A)===JSON.stringify(B)}
+  return exVacio(v)}
+/* ¿la persona cargó o cambió algo sobre el ejemplo? (true ante cualquier duda) */
+var EXWHY='';
+function exTocado(o){var w=function(t){EXWHY=t;return true};if(!o||!o.demoGen)return false;if(o.exTocado)return w('ya marcado');var E,t0=TODAY;
+  try{TODAY=o.demoGen;E=demoExtra(clubDemo())}catch(e){return w('no se pudo rearmar el ejemplo')}finally{TODAY=t0}
+  if(!E||E.demoGen!==o.demoGen)return w('fecha del ejemplo');
+  try{var dias={};Object.keys(o.days||{}).concat(Object.keys(E.days||{})).forEach(function(d){dias[d]=1});
+    for(var d in dias){var a=exDia((o.days||{})[d]),b=exDia((E.days||{})[d]);if(!a)continue;if(!b){if(!exVacio(a.gps)||!exVacio(a.plan)||!exVacio(a.parte)||a.notes||a.focus)return w('día nuevo '+d);continue}
+      var ks={};Object.keys(a).concat(Object.keys(b)).forEach(function(k){ks[k]=1});for(var k in ks)if(exJ(a[k])!==exJ(b[k]))return w('día '+d+' · '+k)}
+    var eP={};(E.players||[]).forEach(function(p){eP[p.id]=p});if((o.players||[]).length!==(E.players||[]).length)return w('cantidad de jugadores');
+    for(var i=0;i<(o.players||[]).length;i++){var p=o.players[i],q=eP[p.id];if(!q)return w('jugador nuevo '+p.id);var pk={};Object.keys(p).concat(Object.keys(q)).forEach(function(k){pk[k]=1});for(var k2 in pk)if(exJ(p[k2])!==exJ(q[k2]))return w('jugador '+p.id+' · '+k2)}
+    var ok={days:1,players:1,saved:1,demo:1,demoGen:1,v:1,lastBackup:1,exTocado:1};
+    var all={};Object.keys(o).concat(Object.keys(E)).forEach(function(k){all[k]=1});
+    for(var k3 in all){if(ok[k3])continue;var x=o[k3],y=E[k3];if(exJ(x)===exJ(y))continue;if(y===undefined&&exDefecto(k3,x))continue;
+      if(Array.isArray(x)&&Array.isArray(y)){var X=x.map(exJ).sort(),Y=y.map(exJ).sort();if(JSON.stringify(X)===JSON.stringify(Y))continue}
+      return w(k3)}
+    return false}catch(e){return w('error al comparar')}}
+
 var RAW0=null,WASDEMO=false;
 try{RAW0=localStorage.getItem(KEY)}catch(e){canStore=false}
 if(RAW0){try{var o0=JSON.parse(RAW0);WASDEMO=isEx(o0);S=(o0&&o0.demo&&(o0.v||1)<5)?null:migrate(o0);if(S&&(o0.v||1)<6)persist()}
@@ -19593,7 +19702,7 @@ if(RAW0){try{var o0=JSON.parse(RAW0);WASDEMO=isEx(o0);S=(o0&&o0.demo&&(o0.v||1)<
 var firstRun=!S,demoOld=false;
 try{demoOld=!!(S&&S.demo&&!localStorage.getItem(KEY+'-m1'));localStorage.setItem(KEY+'-m1','1')}catch(e){}
 if(demoOld){try{allImgIds().forEach(imgDel)}catch(e){}S=null}
-if(S&&S.demoGen&&S.demoGen!==TODAY){try{allImgIds().forEach(imgDel)}catch(e){}S=null}
+if(S&&S.demoGen&&S.demoGen!==TODAY){if(exTocado(S)){if(!S.exTocado){S.exTocado=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}logEv('No se renovó el ejemplo: tiene cosas cargadas por la persona ('+EXWHY+'). Quedan como están.')}else{try{allImgIds().forEach(imgDel)}catch(e){}S=null}}
 if(!S&&!LOADFAIL&&typeof CLX!=='undefined'&&CLX){S=clMedState();logEv('Entró por la nube (cuerpo médico, jugador o DT): arranca con lo de la nube.');persist()}
 if(!S){if(RAW0&&!LOADFAIL){try{localStorage.setItem(KEY+'-anterior',RAW0)}catch(e){}snapPut('anterior '+Date.now(),RAW0)}S=demoExtra(clubDemo());logEv(LOADFAIL?'Muestra los datos de ejemplo sin guardar nada.':RAW0&&!WASDEMO?'Se cargaron los datos de ejemplo (había datos guardados: quedaron aparte).':RAW0?'Se renovaron los datos de ejemplo del día (los anteriores quedaron aparte).':'Primera vez en este navegador: datos de ejemplo.');persist()}
 else logEv('Abrió la app: '+stTxt(stInfo(S))+(isEx(S)?' (ejemplo)':'')+'.');
@@ -19607,6 +19716,176 @@ if(ONWEB&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();INSTALLP=e;if(U.view==='panel'||$('#dw.on #inst'))render()});
 window.addEventListener('appinstalled',function(){INSTALLP=null;logEv('Instaló la app en este aparato.');toast('Listo: la app quedó instalada.');render()});
 
+/* ═════ Pizarra táctil (pedido de Juane 20/11, punto 4) ═════
+   Que nada de la pizarra quede solo en el teclado (tablet, iPad y celular):
+   - Al elegir una ficha aparece al lado una barrita con Duplicar, Borrar y Listo (lo de Ctrl+D, Supr y Esc). Se acomoda
+     arriba o abajo de la ficha para no taparla y no se sale de la cancha.
+   - Tocar la cancha vacía con algo elegido lo suelta (como Esc), aunque esté elegida otra herramienta.
+   - Mantener apretado medio segundo sobre cualquier elemento lo elige (también flechas y espacios, con cualquier herramienta).
+   - Deshacer y Rehacer quedan a la vista también en pantalla completa (antes ahí no estaba Rehacer).
+   - Botones de 44 px en pantallas táctiles, la cancha no mueve la página al dibujar, y los atajos de teclado no se
+     muestran donde no hay teclado. */
+var BFL={lp:null,lpd:null};
+function bFlEl(){var el=document.getElementById('bd-fl');if(el)return el;el=document.createElement('div');el.id='bd-fl';el.className='bd-fl';el.hidden=true;
+  el.setAttribute('role','toolbar');el.setAttribute('aria-label',TR('Elemento elegido'));
+  var I=function(p){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
+  el.innerHTML='<button type="button" data-act="bddup" title="'+esc(TR('Duplicar'))+'" aria-label="'+esc(TR('Duplicar'))+'">'+I('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>')+'<span>'+TR('Duplicar')+'</span></button>'+
+    '<button type="button" class="del" data-act="bddel" title="'+esc(TR('Borrar'))+'" aria-label="'+esc(TR('Borrar'))+'">'+I('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')+'<span>'+TR('Borrar')+'</span></button>'+
+    '<button type="button" class="ok" data-act="bdflok" title="'+esc(TR('Listo'))+'" aria-label="'+esc(TR('Listo'))+'">'+I('<path d="m5 12 5 5 9-10"/>')+'<span>'+TR('Listo')+'</span></button>';
+  document.body.appendChild(el);return el}
+/* dónde está el elemento elegido, en unidades de la cancha (100 × 65) */
+function bFlBox(it){var t=it[0];if(bIsArrow(t))return [Math.min(it[1],it[3]),Math.min(it[2],it[4]),Math.max(it[1],it[3]),Math.max(it[2],it[4])];
+  if(bIsBox(t))return [it[1],it[2],it[1]+it[3],it[2]+it[4]];if(t==='ladder')return [it[1],it[2],it[1]+(+it[3]||20),it[2]];return [it[1],it[2],it[1],it[2]]}
+function bFloat(){var el=document.getElementById('bd-fl'),it=BD&&BD.sel>-1&&BD.items?BD.items[BD.sel]:null;
+  var on=!!(it&&BD.cv&&!BD.anim&&!BD.drag&&!(typeof PB!=='undefined'&&PB.arm)&&document.documentElement.classList.contains('bd-on')&&BD.cv.offsetParent);
+  if(!on){if(el)el.hidden=true;return}
+  el=bFlEl();el.hidden=false;
+  var r=BD.cv.getBoundingClientRect(),b=bFlBox(it),sx=r.width/100,sy=r.height/65,pad=Math.max(16,sx*2.4);
+  var L=r.left+b[0]*sx,R=r.left+b[2]*sx,T=r.top+b[1]*sy-pad,B=r.top+b[3]*sy+pad,w=el.offsetWidth,h=el.offsetHeight;
+  var lo=Math.max(r.top,4),hi=Math.min(r.bottom,window.innerHeight-4),top=T-h-4;
+  if(top<lo)top=B+4;if(top+h>hi)top=Math.max(lo,Math.min(hi-h,T-h-4));
+  var left=Math.max(r.left+4,Math.min(r.right-w-4,(L+R)/2-w/2));
+  el.style.left=Math.round(left)+'px';el.style.top=Math.round(top)+'px'}
+var bflD0=bDraw;bDraw=function(){var r=bflD0.apply(this,arguments);try{bFloat()}catch(e){}return r};
+var bflP0=bPanelRefresh;bPanelRefresh=function(){var r=bflP0.apply(this,arguments);try{bFloat()}catch(e){}return r};
+var bflC0=bClose;bClose=function(){var r=bflC0.apply(this,arguments);try{bFloat()}catch(e){}return r};
+window.addEventListener('resize',function(){try{bFloat()}catch(e){}});window.addEventListener('scroll',function(){try{bFloat()}catch(e){}},true);
+Object.assign(ACT,{bdflok:function(){if(!BD)return;BD.sel=-1;bPanelRefresh();bDraw()}});
+/* tocar la cancha vacía suelta; mantener apretado elige */
+var bflB0=bBind;
+bBind=function(){var r=bflB0.apply(this,arguments),cv=BD&&BD.cv;if(!cv||BD.anim)return r;var dn=cv.onpointerdown;
+  cv.onpointerdown=function(e){if(BD&&!BD.anim&&!(typeof PB!=='undefined'&&PB.arm)){var q=bPt(e),x=q[0],y=q[1],tool=BD.tool,hit=bPick(x,y,false),hd=bHandle(x,y);
+      if(BD.sel>-1&&hit<0&&!hd&&tool!=='sel'&&!bIsArrow(tool)&&!bIsBox(tool)){e.preventDefault();BD.sel=-1;bPanelRefresh();bDraw();return}
+      clearTimeout(BFL.lp);BFL.lp=null;
+      if(hit>-1&&!hd){BFL.lpd={x:e.clientX,y:e.clientY};BFL.lp=setTimeout(function(){BFL.lp=null;if(!BD||BD.anim)return;var d=BD.drag;
+        if(d&&d.k==='mv'&&d.moved)return;if(d&&d.k==='mv')BD.hist.pop();BD.ghost=null;BD.drag=null;BD.sel=hit;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}bPanelRefresh();bDraw()},500)}}
+    return dn&&dn.call(this,e)};
+  var stop=function(){if(BFL.lp){clearTimeout(BFL.lp);BFL.lp=null}};
+  cv.addEventListener('pointermove',function(e){if(BFL.lp&&BFL.lpd&&Math.hypot(e.clientX-BFL.lpd.x,e.clientY-BFL.lpd.y)>8)stop()});
+  cv.addEventListener('pointerup',stop);cv.addEventListener('pointercancel',stop);
+  return r};
+
+/* ═════ El partido del MD y el escudo del rival (pedido de Juane 20/11, punto 3) ═════
+   Tocar el día del partido en la agenda de Hoy, "Editar partido" en la tarjeta del próximo partido o en el editor de la
+   agenda abre un editor chico: rival (del catálogo de clubes o escrito), local o visitante, hora, torneo y fecha, y escudo.
+   Se guarda en los mismos campos de siempre (S.days[md].match y el código del club en el análisis del rival), así el rival
+   cambia solo en todo lo que lo muestra.
+   Escudo: subir o pegar una imagen, recortarla en cuadrado y achicarla a 256 px (PNG). Queda guardado por club
+   (S.crests[código]) para la próxima vez. La imagen va a la nube (Storage, esc/{equipo}/…) para que la vean los demás
+   aparatos del equipo; en S.crests solo viaja la fecha. Sin escudo se ve la camiseta, como antes. */
+var ESC={mem:{},busy:{},t:null},MT=null;
+function escKey(md){var c=rvCode(md);if(c)return c;var r=((S.days[md]||{}).match||{}).rival||'';return r&&!/a confirmar|a definir/i.test(r)?'n:'+rvNorm(r):''}
+function escKeyOf(code,name){return code||(name?'n:'+rvNorm(name):'')}
+function escFile(k,o){return String(k).replace(/[^A-Za-z0-9_-]/g,'_')+'-'+o.at+'.png'}
+function escId(k,o){return 'esc:'+escFile(k,o)}
+function escRe(){clearTimeout(ESC.t);ESC.t=setTimeout(function(){var y=window.scrollY;try{render()}catch(e){}window.scrollTo(0,y);if(MT)mtPaint()},150)}
+function escLoad(k){var o=S.crests[k],id=escId(k,o);if(ESC.busy[id]&&Date.now()-ESC.busy[id]<60000)return;ESC.busy[id]=Date.now();
+  imgGet(id).then(function(b){if(b)return b;if(typeof clOn!=='function'||!clOn()||!SB||!SB.storage)return null;
+      return SB.storage.from('esc').download(CL.team+'/'+escFile(k,o)).then(function(r){if(r.error||!r.data)return null;return imgPut(id,r.data).then(function(){return r.data})})})
+    .then(function(b){if(!b)return;return blobToDataURL(b).then(function(u){if(u){ESC.mem[id]=u;escRe()}})}).catch(function(){})}
+/* la imagen del escudo de ese club, o '' (si está guardado pero todavía no está en el aparato, la busca y vuelve a dibujar) */
+function escURL(k){if(!k||!S.crests||!S.crests[k])return '';var id=escId(k,S.crests[k]);if(ESC.mem[id])return ESC.mem[id];escLoad(k);return ''}
+function escSave(k,blob,url){if(!S.crests||typeof S.crests!=='object')S.crests={};var o={at:Date.now()},id=escId(k,o);S.crests[k]=o;ESC.mem[id]=url;return imgPut(id,blob)}
+/* subir a la nube los escudos que falten (solo el PF; la imagen, no los datos) */
+function escUp(){if(typeof clOn!=='function'||!clOn()||CL.role!=='pf'||isEx(S)||!S.crests||!SB||!SB.storage)return Promise.resolve();var up=CL.escUp||(CL.escUp={});
+  return Object.keys(S.crests).reduce(function(a,k){var o=S.crests[k],f=escFile(k,o);if(up[f])return a;return a.then(function(){return imgGet(escId(k,o)).then(function(b){if(!b)return;
+    return SB.storage.from('esc').upload(CL.team+'/'+f,b,{upsert:true,contentType:'image/png'}).then(function(r){if(!r.error){up[f]=1;try{clSave()}catch(e){}}})})})},Promise.resolve()).catch(function(){})}
+if(typeof clExtras==='function'){var escX0=clExtras;clExtras=function(){return escX0.apply(this,arguments).then(escUp,escUp)}}
+
+/* ── el editor ── */
+function mtTimes(cur){var o='<option value="">'+TR('A confirmar')+'</option>',seen=false;for(var m=7*60;m<24*60;m+=5){var v=pad(Math.floor(m/60))+':'+pad(m%60);if(v===cur)seen=true;o+='<option value="'+v+'"'+(v===cur?' selected':'')+'>'+v+'</option>'}
+  if(cur&&!seen)o='<option value="'+esc(cur)+'" selected>'+esc(cur)+'</option>'+o;return o}
+function mtClubs(code){var L=(typeof pbKitList==='function'?pbKitList():[]).map(function(c){var K=pbKit(c);return K?[c,K.n]:null}).filter(Boolean).sort(function(a,b){return a[1].localeCompare(b[1],'es')});
+  return '<option value="">'+TR('Elegí el club…')+'</option>'+L.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===code?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'<option value="__otro"'+(code==='__otro'?' selected':'')+'>'+TR('Otro (lo escribo)')+'</option>'}
+function mtKey(){return escKeyOf(MT.code&&MT.code!=='__otro'?MT.code:'',MT.code==='__otro'||!MT.code?MT.name:'')}
+function mtCrestBox(){var k=mtKey(),u=MT.newUrl||(MT.delEsc?'':escURL(k)),sh=MT.code&&MT.code!=='__otro'?pbShirtURL(MT.code,''):'';
+  if(MT.crop)return '<div class="mt-crop"><canvas id="mt-cv" width="240" height="240" aria-label="'+esc(TR('Arrastrá para acomodar el escudo'))+'"></canvas><label class="mt-zoom"><span>'+TR('Zoom')+'</span><input type="range" min="1" max="4" step="0.05" value="'+MT.crop.z+'" data-inp="mtz"></label>'+
+    '<div class="mt-acts"><button class="btn sm pri" type="button" data-act="mtcropok">'+TR('Usar este recorte')+'</button><button class="btn sm ghost" type="button" data-act="mtcropno">'+TR('Cancelar')+'</button></div><p class="note">'+TR('Arrastrá la imagen para que el escudo quede centrado en el cuadrado.')+'</p></div>';
+  return '<div class="mt-esc">'+(u?'<img class="mt-ei" src="'+u+'" alt="">':sh?'<img class="mt-ei sh" src="'+sh+'" alt="">':'<span class="mt-ei nk"></span>')+
+    '<div><b>'+(u?TR('Escudo'):TR('Sin escudo'))+'</b><span class="note">'+(u?TR('Queda guardado para este club.'):TR('Mientras no haya escudo, se ve la camiseta.'))+'</span>'+
+    '<div class="mt-acts"><label class="btn sm"><input type="file" accept="image/*" data-chg="mtfile" hidden>'+TR('Subir imagen')+'</label><button class="btn sm ghost" type="button" data-act="mtpaste">'+TR('Pegar imagen')+'</button>'+
+    (u?'<button class="btn sm ghost" type="button" data-act="mtdelesc" data-confirm="'+esc(TR('¿Quitar el escudo?'))+'">'+TR('Quitar')+'</button>':'')+'</div></div></div>'}
+function mtHTML(){var x=S.days[MT.md]||{};
+  return dHead(TR('Partido'),esc(cap(dLong(MT.md))))+'<div class="dbody mt">'+
+    '<label class="f"><span>'+TR('Rival')+'</span><select class="in" data-chg="mtclub">'+mtClubs(MT.code)+'</select></label>'+
+    (MT.code==='__otro'||!MT.code?'<label class="f"><span>'+TR('Nombre del rival')+'</span><input class="in" id="mt-name" data-inp="mtname" value="'+esc(MT.name)+'" placeholder="'+esc(TR('Como querés que aparezca'))+'"></label>':'')+
+    '<div class="f"><span>'+TR('Condición')+'</span><div class="seg" role="group">'+[['L','Local'],['V','Visitante']].map(function(o){return '<button type="button" class="'+(MT.cond===o[0]?'on':'')+'" data-act="mtcond" data-v="'+o[0]+'" aria-pressed="'+(MT.cond===o[0])+'">'+TR(o[1])+'</button>'}).join('')+'</div></div>'+
+    '<div class="mt-row"><label class="f"><span>'+TR('Hora')+'</span><select class="in" data-chg="mttime">'+mtTimes(MT.time)+'</select></label>'+
+    '<label class="f"><span>'+TR('Torneo y fecha')+'</span><input class="in" data-inp="mtcomp" value="'+esc(MT.comp)+'" placeholder="'+esc(TR('Clausura · Fecha 14'))+'"></label></div>'+
+    '<div class="f"><span>'+TR('Escudo')+'</span><div id="mt-eb">'+mtCrestBox()+'</div></div>'+
+    '</div><div class="dfoot"><button class="btn ghost" type="button" data-act="close">'+TR('Cancelar')+'</button><button class="btn pri" type="button" data-act="mtsave">'+TR('Guardar')+'</button></div>'}
+function mtPaint(){var b=document.getElementById('mt-eb');if(b){b.innerHTML=mtCrestBox();if(MT.crop)mtDrawCrop()}}
+function mtOpen(md){var x=S.days[md];if(!x||!agCan())return;var m=x.match||{},r=rvOf(md),c=r&&r.code&&pbKit(r.code)?r.code:rvKitFor(m.rival),K=c?pbKit(c):null;
+  MT={md:md,code:c||(m.rival&&!/a confirmar|a definir/i.test(m.rival)?'__otro':''),name:m.rival&&!/a confirmar|a definir/i.test(m.rival)?m.rival:'',cond:m.cond||'',time:x.time||'',comp:m.comp||'',crop:null,newBlob:null,newUrl:'',delEsc:false};
+  if(K&&!K.cus)MT.name=K.n;openDrawer(mtHTML());var dw=$('#dw');if(dw)dw.classList.add('mt-dw')}
+function mtRedraw(){var dw=$('#dw');if(!dw||!MT)return;var b=dw.querySelector('.dbody'),st=b?b.scrollTop:0;dw.innerHTML=mtHTML();var b2=dw.querySelector('.dbody');if(b2)b2.scrollTop=st;if(MT.crop)mtDrawCrop()}
+/* recorte: la imagen cubre el cuadrado; se arrastra para acomodarla y se acerca con el zoom */
+function mtImg(blob){if(!blob||!/^image\//.test(blob.type||'image/')){toast(TR('Eso no es una imagen.'));return}var u=URL.createObjectURL(blob),im=new Image();
+  im.onload=function(){MT.crop={im:im,u:u,z:1,x:0,y:0};mtPaint()};im.onerror=function(){URL.revokeObjectURL(u);toast(TR('No pude abrir la imagen.'))};im.src=u}
+function mtGeo(S2){var c=MT.crop,im=c.im,s=Math.max(S2/im.naturalWidth,S2/im.naturalHeight)*c.z,w=im.naturalWidth*s,h=im.naturalHeight*s,k=S2/240;
+  var x=Math.min(0,Math.max(S2-w,(S2-w)/2+c.x*k)),y=Math.min(0,Math.max(S2-h,(S2-h)/2+c.y*k));return [x,y,w,h]}
+function mtDrawCrop(){var cv=document.getElementById('mt-cv');if(!cv||!MT||!MT.crop)return;var g=cv.getContext('2d');g.clearRect(0,0,240,240);
+  g.fillStyle='#fff';g.fillRect(0,0,240,240);var q=mtGeo(240);g.drawImage(MT.crop.im,q[0],q[1],q[2],q[3]);
+  if(!cv._b){cv._b=1;var d=null;cv.style.touchAction='none';
+    cv.addEventListener('pointerdown',function(e){e.preventDefault();cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);d={x:e.clientX,y:e.clientY,ox:MT.crop.x,oy:MT.crop.y}});
+    cv.addEventListener('pointermove',function(e){if(!d||!MT||!MT.crop)return;var r=cv.getBoundingClientRect(),k=240/r.width;MT.crop.x=d.ox+(e.clientX-d.x)*k;MT.crop.y=d.oy+(e.clientY-d.y)*k;mtDrawCrop()});
+    cv.addEventListener('pointerup',function(){d=null});cv.addEventListener('pointercancel',function(){d=null})}}
+function mtCropBlob(){return new Promise(function(ok){var c=document.createElement('canvas');c.width=256;c.height=256;var g=c.getContext('2d'),q=mtGeo(256);g.drawImage(MT.crop.im,q[0],q[1],q[2],q[3]);
+  c.toBlob(function(b){ok({b:b,u:c.toDataURL('image/png')})},'image/png')})}
+document.addEventListener('paste',function(e){if(!MT||!$('#dw.on .mt'))return;var it=[].slice.call((e.clipboardData&&e.clipboardData.items)||[]).filter(function(i){return /^image\//.test(i.type)})[0];
+  if(it){e.preventDefault();mtImg(it.getAsFile())}});
+Object.assign(ACT,{
+  mtedit:function(t){mtOpen(t.getAttribute('data-d'))},
+  mtcond:function(t){MT.cond=MT.cond===t.getAttribute('data-v')?'':t.getAttribute('data-v');mtRedraw()},
+  mtpaste:function(){if(!navigator.clipboard||!navigator.clipboard.read){toast(TR('Copiá la imagen y pegala con Ctrl+V (o mantené apretado y Pegar).'));return}
+    navigator.clipboard.read().then(function(L){var f=null;L.some(function(ci){var t=(ci.types||[]).filter(function(x){return /^image\//.test(x)})[0];if(t){f=ci.getType(t);return true}return false});
+      if(!f){toast(TR('No hay ninguna imagen copiada.'));return}f.then(mtImg)},function(){toast(TR('Copiá la imagen y pegala con Ctrl+V (o mantené apretado y Pegar).'))})},
+  mtcropok:function(){if(!MT.crop)return;mtCropBlob().then(function(r){MT.newBlob=r.b;MT.newUrl=r.u;MT.delEsc=false;try{URL.revokeObjectURL(MT.crop.u)}catch(e){}MT.crop=null;mtPaint()})},
+  mtcropno:function(){if(MT.crop){try{URL.revokeObjectURL(MT.crop.u)}catch(e){}}MT.crop=null;mtPaint()},
+  mtdelesc:function(t){if(!armed(t))return;MT.newBlob=null;MT.newUrl='';MT.delEsc=true;mtPaint()},
+  mtsave:function(){if(!MT)return;var x=S.days[MT.md];if(!x)return;var code=MT.code&&MT.code!=='__otro'?MT.code:'',K=code?pbKit(code):null,name=K&&!K.cus?K.n:String(MT.name||'').trim();
+    if(!name){toast(TR('Elegí el club o escribí el nombre del rival.'));return}
+    x.match=Object.assign({},x.match||{},{rival:name,cond:MT.cond,comp:String(MT.comp||'').trim()});x.time=MT.time||'';var r=rvOf(MT.md);if(r)r.code=code;
+    var k=escKeyOf(code,code?'':name),go=Promise.resolve();
+    if(MT.newBlob)go=escSave(k,MT.newBlob,MT.newUrl);else if(MT.delEsc&&S.crests)delete S.crests[k];
+    go.then(function(){persist();MT=null;closeDrawer();render();toast(TR('Partido guardado'));escUp()})}
+});
+Object.assign(CHG,{
+  mtclub:function(t){MT.code=t.value;var K=MT.code&&MT.code!=='__otro'?pbKit(MT.code):null;if(K&&!K.cus)MT.name=K.n;else if(MT.code==='__otro'&&pbKit(MT.name&&rvKitFor(MT.name)))MT.name='';MT.newBlob=null;MT.newUrl='';MT.delEsc=false;mtRedraw()},
+  mttime:function(t){MT.time=t.value},
+  mtfile:function(t){var f=t.files&&t.files[0];if(f)mtImg(f);t.value=''}
+});
+Object.assign(INP,{
+  mtname:function(t){MT.name=t.value},mtcomp:function(t){MT.comp=t.value},
+  mtz:function(t){if(MT&&MT.crop){MT.crop.z=+t.value||1;mtDrawCrop()}}
+});
+/* dónde se abre: el día del partido en la agenda de Hoy, la tarjeta del próximo partido y el editor de la agenda */
+var mtAged0=ACT.aged;ACT.aged=function(t){var d=t&&t.getAttribute&&t.getAttribute('data-d'),x=d&&S.days[d];if(x&&x.type==='partido'&&!(t.closest&&t.closest('#dw'))){mtOpen(d);return}return mtAged0.apply(this,arguments)};
+var mtRow0=agEdRow;agEdRow=function(d){var h=mtRow0.apply(this,arguments),x=S.days[d];if(!x||x.type!=='partido')return h;
+  return h.replace(/(<p class="ag-mt">[\s\S]*?<\/p>)/,'$1<button class="btn sm ghost ag-mtb" type="button" data-act="mtedit" data-d="'+d+'">'+TR('Editar partido')+'</button>')};
+var mtHoy0=hoyHead;hoyHead=function(o){var h=mtHoy0.apply(this,arguments);if((typeof CLX!=='undefined'&&CLX)||!o||!o.next||typeof h!=='string')return h;var md=o.next,u='';try{u=escURL(escKey(md))}catch(e){if(window.console)console.error('escudo',e)}
+  var b='<button type="button" class="cv-hb mt-hb" data-act="mtedit" data-d="'+md+'">'+(u?'<img class="mt-hbi" src="'+u+'" alt="">':'')+'<span>'+TR('Editar partido')+'</span></button>';
+  var i=h.indexOf('<div class="hy-nx">'),j=i>-1?h.indexOf('<button type="button" class="cv-hb',i):-1;if(j>-1)return h.slice(0,j)+b+h.slice(j);
+  return h.replace(/(<div class="hy-nx">[\s\S]*?<\/p>)(<\/div>)/,'$1'+b+'$2')};
+var mtAg0=agHome;agHome=function(){var h=mtAg0.apply(this,arguments);try{var nx=agNext(agRange());if(nx&&agCan())h=h.replace('<p class="ag-nx">','<p class="ag-nx" data-act="mtedit" data-d="'+nx.d+'" role="button" tabindex="0">')}catch(e){}
+  return h.replace(/(<li class="ag-d partido[^"]*"[^>]*data-d="(\d{4}-\d\d-\d\d)"[^>]*>[\s\S]*?<span class="ag-k">)/g,function(all,pre,d){var u=escURL(escKey(d));return u?pre+'<img class="ag-esc" src="'+u+'" alt="">':all})};
+/* si la pantalla ya se dibujó antes de cargar esto (pasa al abrir la app), se vuelve a dibujar con el botón y el escudo */
+setTimeout(function(){try{if(document.querySelector('.hy-nx,.ag,.rv-ban,.rv-hero')){var y=window.scrollY;render();window.scrollTo(0,y)}}catch(e){}},0);
+
+
+/* ── el ejemplo queda marcado como "tocado" apenas alguien carga algo (20/11) ── */
+var EXUI=0;['pointerdown','keydown','change','input','drop','paste'].forEach(function(ev){document.addEventListener(ev,function(){EXUI=Date.now()},true)});
+var exP0=persist;persist=function(){var a=null;try{if(S&&isEx(S)&&!S.exTocado&&Date.now()-EXUI<6000)a=localStorage.getItem(KEY)}catch(e){}
+  var r=exP0.apply(this,arguments);
+  try{if(a!=null){var b=localStorage.getItem(KEY),f=function(s){return String(s||'').replace(/"saved":\d+,?/g,'')};
+    if(f(a)!==f(b)&&S&&isEx(S)){S.exTocado=Date.now();logEv('Se cargó algo sobre los datos de ejemplo: desde ahora no se renuevan solos.');exP0.apply(this,arguments)}}}catch(e){}
+  return r};
+
+
+/* ── Paso 2: los botones que borran todo, solo para los administradores (21/11) ── */
+function bcAdmin(){try{if(typeof clOn!=='function'||!clOn())return true;return CL.role==='admin'||!!(typeof PS!=='undefined'&&PS.sup)}catch(e){return true}}
+var bcDD0=dataDrawer;dataDrawer=function(){var r=bcDD0.apply(this,arguments);try{if(!bcAdmin())$$('#dw [data-act="wipe"],#dw [data-act="loaddemo"]').forEach(function(b){b.remove()})}catch(e){}return r};
+
 })();
 </script>
 <style>#aq-nueva{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;display:none;align-items:center;gap:12px;
@@ -19615,7 +19894,7 @@ max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:12px;backg
 #aq-nueva .x{background:transparent;color:#fff;padding:8px 6px;font-weight:400}</style>
 <div id="aq-nueva" role="status" data-notr><span></span><button type="button" class="ok"></button><button type="button" class="x" aria-label="Cerrar">✕</button></div>
 <script>/* aviso de versión nueva (AQ) */(function(){
-var MIA='aq-carga-app-2026-11-19-1614',PRE='aq-carga-app-';
+var MIA='aq-carga-app-2026-12-02-1409',PRE='aq-carga-app-';
 if(!/^https?:$/.test(location.protocol)||!('serviceWorker' in navigator)||!window.caches)return;
 var T={es:['Hay una versión nueva de la app.','Actualizar'],en:['A new version of the app is ready.','Update'],ru:['Готова новая версия приложения.','Обновить']};
 function lang(){var l='es';try{l=(window.AQ_I18N&&window.AQ_I18N.lang)||localStorage.getItem('aq-lang')||'es'}catch(e){}return T[l]?l:'es'}

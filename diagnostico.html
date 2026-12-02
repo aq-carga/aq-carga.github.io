@@ -31,13 +31,16 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <main>
   <p class="eyebrow">AQ Carga · Ajmat</p>
   <h1>Diagnóstico de datos</h1>
-  <p>Esta página <b>solo mira</b> lo que hay guardado de AQ Carga · Ajmat en este navegador. <b>No cambia ni borra nada.</b></p>
-  <div id="out"><p>Revisando…</p></div>
+  <p>Esta página <b>solo mira</b> lo que hay guardado de AQ Carga · Ajmat en este aparato. <b>No cambia ni borra nada.</b></p>
+  <p>Con el botón rojo le mandás a Seba <b>todo</b> lo que la app guardó acá, también las copias de días anteriores.</p>
   <div class="btns">
-    <button type="button" id="dl">Descargar el archivo de diagnóstico</button>
+    <button type="button" id="go" disabled>Mandarle todo a Seba</button>
+    <button type="button" class="sec" id="dl" disabled>Descargar el archivo</button>
     <button type="button" class="sec" id="cp">Copiar el resumen</button>
   </div>
   <p id="msg" aria-live="polite"></p>
+  <div id="out"><p>Revisando…</p></div>
+  <p><a href="./" style="color:var(--ink)">← Volver a la app</a></p>
   <p class="note">Mandale a Seba o a Juane por WhatsApp el archivo descargado, o el resumen copiado. Si usás la app en más de un navegador (Safari y Chrome), abrí esta página en cada uno.</p>
 </main>
 <script>
@@ -81,12 +84,12 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   /* abre una base sin crearla: si no existe, cancela */
   function abrir(name){return new Promise(function(res){try{var r=indexedDB.open(name);r.onupgradeneeded=function(){try{r.transaction.abort()}catch(e){}res(null)};r.onerror=function(){res(null)};r.onsuccess=function(){res(r.result)}}catch(e){res(null)}})}
   function contar(name,store){return abrir(name).then(function(db){if(!db)return null;return new Promise(function(res){if(!db.objectStoreNames.contains(store)){db.close();res(0);return}var q=db.transaction(store,'readonly').objectStore(store).count();q.onsuccess=function(){db.close();res(q.result)};q.onerror=function(){db.close();res(null)}})})}
-  function copias(){return abrir('aq-carga-copias').then(function(db){if(!db)return [];return new Promise(function(res){if(!db.objectStoreNames.contains('copias')){db.close();res([]);return}var l=[],c=db.transaction('copias','readonly').objectStore('copias').openCursor();c.onsuccess=function(){var x=c.result;if(!x){db.close();res(l);return}var v=x.value||{},o=null;try{o=JSON.parse(v.js)}catch(e){}var n=o?info(o):null;l.push({k:String(x.key),t:v.t,kb:Math.round((v.js||'').length/1024),programas:n?n.plans.length:null,partes:n?n.partes.length:null,pizarras:n?n.boards.length:null});x.continue()};c.onerror=function(){db.close();res(l)}})})}
+  function copias(){return abrir('aq-carga-copias').then(function(db){if(!db)return [];return new Promise(function(res){if(!db.objectStoreNames.contains('copias')){db.close();res([]);return}var l=[],c=db.transaction('copias','readonly').objectStore('copias').openCursor();c.onsuccess=function(){var x=c.result;if(!x){db.close();res(l);return}var v=x.value||{},o=null;try{o=JSON.parse(v.js)}catch(e){}var n=o?info(o):null;l.push({k:String(x.key),t:v.t,kb:Math.round((v.js||'').length/1024),programas:n?n.plans.length:null,partes:n?n.partes.length:null,pizarras:n?n.boards.length:null,js:v.js||''});x.continue()};c.onerror=function(){db.close();res(l)}})})}
   Promise.all([contar('aq-carga-ajmat','img'),copias()]).then(function(r){
     dump.idb={'aq-carga-ajmat':r[0]};dump.copias=r[1].sort(function(a,b){return (b.t||0)-(a.t||0)});
     var t='Imágenes y videos guardados: '+(r[0]?r[0]:'ninguno');resumen.push(t);
     out.insertAdjacentHTML('beforeend','<div class="box"><h3>Imágenes y videos</h3><p>'+esc(t.replace('Imágenes y videos guardados: ',''))+'</p></div>');
-    var c=dump.copias;resumen.push('Copias automáticas: '+c.length);c.slice(0,10).forEach(function(x){resumen.push('  '+fmt(x.t)+' · '+x.k+' · programas '+x.programas+' · partes '+x.partes+' · pizarras '+x.pizarras)});
+    var c=dump.copias;resumen.push('Copias automáticas: '+c.length);LISTO=true;['go','dl'].forEach(function(id){document.getElementById(id).disabled=false});c.slice(0,10).forEach(function(x){resumen.push('  '+fmt(x.t)+' · '+x.k+' · programas '+x.programas+' · partes '+x.partes+' · pizarras '+x.pizarras)});
     out.insertAdjacentHTML('beforeend','<div class="box'+(c.length?' ok':'')+'"><h3>Copias automáticas: '+c.length+'</h3>'+(c.length?'<ul class="mono">'+c.slice(0,10).map(function(x){return '<li>'+esc(fmt(x.t))+' · '+esc(x.k)+' · '+(x.programas==null?'ilegible':x.programas+' programas, '+x.partes+' partes, '+x.pizarras+' pizarras')+' · '+x.kb+' KB</li>'}).join('')+'</ul>':'<p>Ninguna todavía.</p>')+'</div>');
     return navigator.storage&&navigator.storage.estimate?Promise.all([navigator.storage.estimate(),navigator.storage.persisted?navigator.storage.persisted():null]):null;
   }).then(function(r){
@@ -95,9 +98,14 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
     if(q&&q<300)out.insertAdjacentHTML('beforeend','<div class="box warn"><h3>Espacio muy chico ('+q+' MB)</h3><p>Suele pasar en las ventanas privadas.</p></div>');
   }).catch(function(){});
   function msg(t){document.getElementById('msg').textContent=t}
-  document.getElementById('dl').onclick=function(){
-    dump.resumen=resumen;var b=new Blob([JSON.stringify(dump)],{type:'application/json'}),a=document.createElement('a');
-    a.href=URL.createObjectURL(b);a.download='AQ_diagnostico_'+nav+'_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);msg('Archivo descargado. Mandáselo a Seba o a Juane.')};
+  /* 20/11/2026: el archivo lleva todo (datos de la app, lo guardado aparte y el contenido de todas las copias) y se puede mandar directo */
+  var LISTO=false;
+  function archivo(){dump.resumen=resumen;var nm='AQ_rescate_'+nav+(dump.instalada?'_app':'')+'_'+new Date().toISOString().slice(0,10)+'.json';return {nm:nm,b:new Blob([JSON.stringify(dump)],{type:'application/json'})}}
+  function bajar(f){var a=document.createElement('a');a.href=URL.createObjectURL(f.b);a.download=f.nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+  document.getElementById('dl').onclick=function(){if(!LISTO)return;bajar(archivo());msg('Archivo descargado: quedó en Descargas. Mandáselo a Seba por WhatsApp.')};
+  document.getElementById('go').onclick=function(){if(!LISTO)return;var f=archivo(),file=null;try{file=new File([f.b],f.nm,{type:'application/json'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:f.nm}).then(function(){msg('Listo: mandado.')},function(e){if(e&&e.name==='AbortError')return;bajar(f);msg('Archivo descargado: quedó en Descargas. Mandáselo a Seba por WhatsApp.')})}
+    else{bajar(f);msg('Archivo descargado: quedó en Descargas. Mandáselo a Seba por WhatsApp.')}};
   document.getElementById('cp').onclick=function(){var t=resumen.join('\n');
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg('Resumen copiado. Pegalo en WhatsApp.')},function(){prompt('Copiá este texto:',t)})};
 })();
